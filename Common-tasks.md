@@ -32,7 +32,7 @@ When instantiating the KingTable; it is possible to define links to details view
     },
 ```
 
-## Apply logic to decorate generated HTML elements for each item
+## Logic to decorate generated HTML elements for each item
 It's possible to define a function that decorates HTML elements generated for table items, using the *itemDecorator* property.
 
 ```js
@@ -45,6 +45,32 @@ var table = new KingTable({
       return {"style": "background-color: darkred;"};
     }
     return {};
+  }
+});
+
+table.render();
+```
+
+## Extra actions
+When using the built-in rich HTML table builder, HTML controls for extra actions (e.g. delete button, edit button, etc.) can be easily implemented using `fields` option:
+
+```js
+//example of go to details options:
+var table = new KingTable({
+  url: "/api/products",
+  element: document.getElementById("table-container"),
+  fields: [
+    {
+      name: "delete-btn",
+      displayName: "Delete",
+      html: function() { "<button class='delete-item'>Delete</button>"; }
+    }
+  ],
+  events: {
+    "click .delete-item": function(e, item) {
+      // event handler is called in the context of the table builder (access to table instance)
+      // first parameter is the click Event; second parameter is the clicked item
+    }
   }
 });
 
