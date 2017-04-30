@@ -20,7 +20,7 @@
 -->
 
 # Source code and repository information
-* About [code organization](https://github.com/RobertoPrevato/KingTable/wiki/Code-organization).
+* Source [code organization](https://github.com/RobertoPrevato/KingTable/wiki/Code-organization).
 <!--
 * [Set up a development environment](https://github.com/RobertoPrevato/KingTable/wiki/Set-up-a-development-environment).
 -->
