@@ -20,4 +20,5 @@ Following is a list of features offered by KingTable library.
 * Client side export feature in CSV, JSON, XML
 * Possibility to hide/show columns
 * Support for client side localization of tables
+* Allows to define functions to fetch table related data (e.g. dictionaries to display filters views) and caches the result automatically (to reduce number of AJAX requests)
 * Themes
