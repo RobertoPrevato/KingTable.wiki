@@ -59,4 +59,5 @@ For the sake of example, Italian localization is used.
   KingTable.defaults.lang = "it";
 
   // for single instance, use 'lang' option in table constructor
+  // lang must be defined inside the KingTable.regional object, otherwise an exception is thrown
 ```
