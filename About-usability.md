@@ -22,6 +22,7 @@ var table = new KingTable({
       // e.currentTarget is the clicked element
       // item is the item related to the clicked element
       // implement here your logic to display HTML controls to edit the clicked item (second parameter)
+      // for example, a Bootstrap dialog (your choice)
     }
   },
   fields: {
