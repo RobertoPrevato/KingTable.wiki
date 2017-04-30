@@ -51,7 +51,7 @@ var table = new KingTable({
 table.render();
 ```
 
-## Extra actions
+## Implementing custom buttons and extra actions
 When using the built-in rich HTML table builder, HTML controls for extra actions (e.g. delete button, edit button, etc.) can be easily implemented using `fields` option:
 
 ```js
