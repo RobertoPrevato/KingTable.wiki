@@ -1,4 +1,3 @@
-# How to integrate with your project
 In order to use the KingTable library, there are two options:
 * download the distribution files, contained in `/dist/` folder
 * download the source code, and work with ES6 source code
