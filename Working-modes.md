@@ -1,4 +1,3 @@
-# Working modes
 The KingTable implements two working modes:
 * fixed
 * normal
