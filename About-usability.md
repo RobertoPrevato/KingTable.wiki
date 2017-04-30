@@ -1,4 +1,3 @@
-## About usability
 The KingTable library includes a number of features to improve usability, both for final user and for programmers using the library:
 * the user should be able to immediately understand the size of the collection, so the pagination bar is designed to display the total amount of rows; of pages, and the number of results currently displayed
 * all filters are automatically stored in storage (configurable `sessionStorage`, `localStorage` or compatible object) and persisted upon page refresh - filters are collected by URL and, if possible, table id
