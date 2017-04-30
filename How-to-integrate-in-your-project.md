@@ -3,7 +3,9 @@ In order to use the KingTable library, there are two options:
 * or, download the source code, and work with ES6 source code
 It is also necessary to download the Open Iconic fonts.
 
+<!--
 When using the **.css** files inside the repository [**dist** folder](https://github.com/RobertoPrevato/jQuery-KingTable/tree/master/dist/styles), the file **kingtable.css** contains all themes; but it is recommended to optimize your solution, by using the file: **kingtable.core.css**, which includes only the basic "flatwhite" theme; and eventually add the specific .css files of the desired themes.
+-->
 
 ## Dependencies
 * [OPEN iconic](https://github.com/iconic/open-iconic)
