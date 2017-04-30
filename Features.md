@@ -1,5 +1,5 @@
 # Features
-Following is a list of features offered by KingTable library, which are described in more detail in following paragraphs.
+Following is a list of features offered by KingTable library.
 
 * Automatic generation of tables, analyzing the shape of input objects
 * Pagination, for both client side pagination and server side pagination
