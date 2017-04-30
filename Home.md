@@ -3,7 +3,7 @@
 * [Working modes](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes).
 * [Minimum effort objective](https://github.com/RobertoPrevato/KingTable/wiki/Minimum-effort).
 * [List of features](https://github.com/RobertoPrevato/KingTable/wiki/Features).
-* List of available [options](https://github.com/RobertoPrevato/KingTable/wiki/Options), including events and callback methods.
+* [List of options](https://github.com/RobertoPrevato/KingTable/wiki/Options), including events and callback methods.
 
 * [About usability](https://github.com/RobertoPrevato/KingTable/wiki/About-usability).
 * [Common tasks](https://github.com/RobertoPrevato/KingTable/wiki/Common-tasks).
