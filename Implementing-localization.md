@@ -1,4 +1,3 @@
-# Implementing localization
 KingTable library keeps localized strings inside a property called `regional`:
 
 ```javascript
@@ -6,7 +5,7 @@ KingTable library keeps localized strings inside a property called `regional`:
 ```
 
 By default, `en` regional is included in the distributed KingTable library.
-Following example shows how to implement localization for the KingTable libray:
+Following instructions show how to implement localization for the KingTable library; for the sake of example, Italian localization is used:
 
 ## 1. Extend the KingTable.regional object
 
