@@ -55,7 +55,7 @@ For information about handling of fast growing collections, [refer to the dedica
 The KingTable library supports both **optimized** and **simple** collections, where:
 
 ### Optimized collections
-An optimized collection is an array of arrays, where the first array contains the names of the properties, and all the others contain the object values.
+An optimized collection is an array of arrays, where the first array contains the names of the properties, and following arrays contain the items' values.
 ```js
 [
   [
