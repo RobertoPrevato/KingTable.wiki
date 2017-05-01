@@ -1,4 +1,4 @@
-This page describes all exception raised by KingTable library. Exceptions thrown by KingTable library contain a link to this page. This approach allows to provide a better descriptions written comfortably in the GitHub wiki, rather than trying to guess which combination of words.
+This page describes all exception raised by KingTable library. Exceptions thrown by KingTable library contain a link to this page. This approach allows to provide a better description and detailed instructions written comfortably in the GitHub wiki.
 
 ## 1
 Missing implementation of Promise. The KingTable library requires either the ES6 Promise objects to be implemented by the browser, or a polyfill to be loaded.
