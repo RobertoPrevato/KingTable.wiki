@@ -64,7 +64,7 @@ Allows to specify a table caption. Displaying the table caption is responsibilit
 * default: null
 
 ### page
-Initial page number. **NB**: by default, page number is cached in localStorage and restored upon page refresh.
+Initial page number. **NB**: by default, page number is cached in localStorage and restored upon page refresh. If caching of filters is enabled (default), this option is used only the first time a table is rendered.
 * type: number
 * default: 1
 
