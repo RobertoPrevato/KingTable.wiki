@@ -56,6 +56,36 @@ Example: upon render, the following table will generate an AJAX HTTP POST reques
    table.render();
 ```
 
+### caption
+Allows to specify a table caption. Displaying the table caption is responsibility of the configured builder.
+* type: string
+* default: null
+
+### page
+Initial page number. **NB**: by default, page number is cached in localStorage and restored upon page refresh.
+* type: number
+* default: 1
+
+### resultsPerPage
+Initial page size. **NB**: by default, page size is cached in localStorage and restored upon page refresh.
+* type: number
+* default: 30
+
+### resultsPerPageSelect
+Default selectable options for page size.
+* type: array of numbers
+* default: [10, 30, 50, 100, 200]
+
+### search
+Allows to define an initial text search.
+* type: string
+* default: null
+
+### formattedSuffix
+The suffix to use for auto generated properties holding formatted values. Formatted values are culture dependent string representations of values, that can be used during textual searches. Original values are kept for sorting.
+* type: string
+* default: "_(formatted)"
+
 ### columnDefault
 The default column schema to use as a base for each column.
 * type: object
@@ -76,6 +106,16 @@ The default column schema to use as a base for each column.
 Whether to allow text search. Unlike the `allowSearch` option for columns, this option affects only user interface: search can still be performed by programmer calling the `table.search` method.
 * type: boolean
 * default: true
+
+### itemCount
+Whether to display item numbers. By default, row numbers are displayed.
+* type: boolean
+* default: true
+
+### minSearchChars
+The number of minimum search text length, required to trigger an actual text search. This option is meant to avoid firing searches with short strings (by default, short mean 1 or 2 characters).
+* type: number
+* default: 3
 
 ### getTableData
 Type: function, returning a Promise (or object that quacks like a Promise)
