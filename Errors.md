@@ -197,3 +197,103 @@ Invalid resolver for Rich HTML builder view. The `resolver` property of the conf
 
 **How to resolve:**
 Make sure that `resolver` object of a configured view implements a `buildView` function.
+
+## 24
+Invalid `html` option for column (property). The `html` option of a column must be a function. Such function receives an item as input and must return an HTML fragment.
+
+**How to resolve:**
+Make sure that `html` option of a column is a function.
+
+## 25
+Cannot display a built table, because the table is not bound to an element.
+
+**How to resolve:**
+Make sure that the table is bound to an HTML element.
+
+Example:
+```js
+  var table = new KingTable({
+    element: document.getElementById("container")
+  })
+```
+
+## 26
+Cannot update without root element. One of the update view methods of the Rich HTML builder was called, but its `rootElement` is not configured, yet (it was never rendered before).
+
+**How to resolve:**
+Make sure that update view functions are called after the first render.
+
+## 27
+Invalid method definition: it must be either a string or a function. When defining custom events for a table, make sure that they are defined like in below example:
+
+```
+  events: {
+    "click .foo-btn": function (e, item) {
+      //
+    },
+    // or...
+    "click .foo-btn": "fooHandler" // <-- functionName must be defined in options or in the table itself
+  },
+  fooHandler: function (e, item) {}
+```
+
+**How to resolve:**
+Make sure that `events` or `ievents` options are well configured.
+
+## 28
+Invalid sort mode for RHTML builder. Accepted values are only "simple" or "complex".
+
+**How to resolve:**
+Make sure that `sortMode` option is either "simple" or "complex".
+
+## 29
+Missing format in export element. A menu HTML element for the export menu does not contain a `data-format` attribute. Such attribute is used to obtain the export type.
+
+**How to resolve:**
+Make sure that each item configured inside `exportFormats` contain a 'format' and 'type' property.
+
+```js
+  exportFormats: [
+    {
+      name: "Fooes",
+      format: "foo",
+      type: "text/foo",
+      cs: true
+    },
+```
+
+## 30
+Missing type in export element.
+
+**How to resolve:**
+Make sure that each item configured inside `exportFormats` contain a 'type' property.
+
+```js
+  exportFormats: [
+    {
+      name: "Fooes",
+      format: "foo",
+      type: "text/foo", // <---
+      cs: true
+    },
+```
+
+## 31
+Invalid `getItemTemplate` function in extra view. An extra view was configured with a `getItemTemplate` function, but it's not returning a template to generate an HTML fragment for each item.
+
+**How to resolve:**
+When defining a custom view with `getItemTemplate` function, make sure that this function returns a template HTML fragment.
+
+```js
+    extraViews: [
+      {
+        name: "Squares",
+        value: "squares",
+        getItemTemplate: function () {
+          // NB: names in brackets are converted in the properties read from the items
+          // (eventually formatted properties)
+          return "<li title=\"{{name}}\" style=\"background-color:{{color}}"></li>";
+        }
+      }
+    ]
+```
