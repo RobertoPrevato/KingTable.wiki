@@ -11,6 +11,8 @@ The KingTable constructor accepts two optional parameters: the first describes n
   var table = new KingTable(options, staticProperties);
 ```
 
+To see the default table options, analyze the `KingTable.defaults` object.
+
 Following documentation lists normal options, passed with the first parameter.
 
 ### lang
@@ -54,14 +56,35 @@ Example: upon render, the following table will generate an AJAX HTTP POST reques
    table.render();
 ```
 
-## getTableData
+### columnDefault
+The default column schema to use as a base for each column.
+* type: object
+* default:
+```js
+  columnDefault: {
+    name: "",         // display name of column
+    type: "text",     // type of data 
+    sortable: true,   // whether to allow sort by this column
+    allowSearch: true,// whether to allow text search by this column
+    hidden: false,    // allows to hide column (can still be displayed editing menu options)
+    secret: false,    // allows to hide completely the column
+    format: undefined // allows to define a formatting function for values
+  }
+```
+
+### allowSearch
+Whether to allow text search.
+* type: boolean
+* default: true
+
+### getTableData
 Type: function, returning a Promise (or object that quacks like a Promise)
 Allows to define a function that returns data required to render the table itself.
 This is commonly necessary, for example, when an AJAX request is required to fetch filters information (e.g. an array of possible types for a `select` element, a minimum value for a selectable date, etc).
 By default, the result of the AJAX request is cached in the `localStorage`.
 * Extensibility point.
 
-## storeTableData
+### storeTableData
 Type: boolean
 Whether to store the result of the `getTableData` function in the storage returned by `getDataStorage` function (default HTML5 `localStorage`).
 
