@@ -3,6 +3,16 @@ Following is a list of options offered by KingTable library, including events an
 * [Constructor options](https://github.com/RobertoPrevato/KingTable/wiki/Options#constructor-options)
 
 ## Constructor options
+The KingTable constructor accepts two optional parameters: the first describes normal table options; while the second allows to override prototype methods upon instantiation.
+
+```js
+  var options = {}; // specifies normal table options (extends default options, stored in table.options)
+  var staticProperties = {}; // overrides members of KingTable prototype, by name
+  var table = new KingTable(options, staticProperties);
+```
+
+Following documentation lists normal options, passed with the first parameter.
+
 ### lang
 Table language. This parameter must match a property of the `KingTable.regional` object, otherwise an exception is risen.
 * type: string
@@ -14,7 +24,35 @@ Table language. This parameter must match a property of the `KingTable.regional`
 Allows to specify the collection of items that must be displayed by the KingTable; making it a [fixed table](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes#fixed-mode).
 * type: array
 
-The array of items can be either optimized or simple [(documentation)](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes#optimized-collections).
+The array of items can be either [optimized or simple](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes#optimized-collections).
+
+### columns
+The KingTable library is designed to help the programmers: it offers default values depending on the type of data structure it is going to display; while offering simple ways to customize the columns. The most common customization is to specify a display name for the columns. The name of the properties inside the columns option, must match the names of the items properties. Please refer to the section "columns options" for more information about the columns.
+* type: object
+
+Example: upon render, the following table will generate an AJAX HTTP POST request to fetch data from `/api/colors`. It will then analyze the structure of returned items, to build its structure. Table headers will have the same name of item properties (e.g. "name" --> "name").
+```js
+   var table = new KingTable({
+     element: document.getElementById("table-container"),
+     url: "/api/colors"
+   })
+
+   table.render();
+```
+
+Example: upon render, the following table will generate an AJAX HTTP POST request to fetch data from `/api/colors`. It will then analyze the structure of returned items, to build its structure. Table headers will have the display names specified in the `columns` option (e.g. "name" --> "Nome").
+
+```js
+   var table = new KingTable({
+     element: document.getElementById("table-container"),
+     url: "/api/colors",
+     columns: {
+        name: "Nome" // in this example, hardcoded IT name is used for the sake of simplicity
+     }
+   })
+
+   table.render();
+```
 
 ## getTableData
 Type: function, returning a Promise (or object that quacks like a Promise)
