@@ -211,3 +211,85 @@ The name of the collection used when generating output for the client side expor
 Whether to override normal sort by criteria, during textual search. KingTable client side algorithm for searching by string also sorts objects by relevance. Usually this is true full text search implementations. In other words, during a text search, values are sorted by relevance and not by normal "order by" criteria.
 * type: boolean
 * default: true
+
+## Columns options
+Following is a description of columns options.
+
+## Events
+KingTable library includes an implementation of events emitter. Custom events are used to decouple business logic from presentation-specific logic. Following is a list of custom events raised by instances of KingTable.
+
+### "empty:element"
+Raised before the table element is emptied, during HTML rendering.
+* input: HTML element (table element)
+
+### "no-results"
+Raised when there are no results to display.
+* input: none
+
+### "get-list:failed"
+Raised when Promise to fetch list data (items to display) fails.
+* input: none
+
+### "get-table-data:failed"
+Raised when Promise to fetch table specific data fails (promise returned by `getTableData` function).
+* input: none
+
+### "fetch:start"
+Raised before starting to fetch items to display. This function is fired also when data is obtained from cache.
+* input: none
+
+### "fetch:done"
+Raised when items to display are fetched successfully. If multiple requests start at the same time, only the last one fires this event. This function is fired also when data is obtained from cache.
+* input: none
+
+### "fetch:fail"
+Raised when a Promise to fetch items to display is rejected.  If multiple requests start at the same time, only the last one fires this event. This function is fired also when data is obtained from cache.
+* input: none
+
+### "fetch:end"
+Always raised when a Promise to fetch items ends, regardless of its result. This function is fired also when data is obtained from cache.
+* input: none
+
+### "fetching:data"
+Raised before starting to fetch items to display. This function is fired only when data is **not** obtained from cache (promise returned by `getFetchPromise` function).
+* input: none
+
+### "fetched:data"
+Raised after items to display are fetched. This function is fired only when data is **not** obtained from cache (promise returned by `getFetchPromise` function).
+* input: none
+
+### "change:pagination"
+Raised when the pagination changes.
+* input: none
+
+### "restore:filters"
+Raised when filters are restored from cache.
+* input: filters object
+
+```js
+table.on("restore:filters", function (filters) {
+
+});
+```
+
+### "store:filters"
+Raised when filters are stored inside the cache.
+* input: filters object
+
+```js
+table.on("store:filters", function (filters) {
+
+});
+```
+
+### "hard:refresh"
+Raised when the table is hard-refreshed - refreshing also cached data.
+* input: none
+
+### "search-empty"
+Raised when the table text search is emptied.
+* input: none
+
+### "search-active"
+Raised when table text search is active.
+* input: none
