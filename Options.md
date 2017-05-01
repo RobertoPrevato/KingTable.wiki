@@ -182,6 +182,20 @@ By default, the result of the AJAX request is cached using the HTML5 `localStora
 * type: function
 * default: null
 
+For example, imagine that your custom filters view need to display a `select` element with a series of options; and these options need to be fetched from server side.
+```js
+  getTableData: function() {
+    return new Promise(function (resolve, reject) {
+      // TODO: implement your logic to fetch table specific data (e.g. an AJAX request)
+      // resolve promise with return object (reject in case of AJAX error)
+      resolve({
+        types: ["A", "B", "C", "D", "E"],
+        statuses: ["1", "2", "3", "4", "5"]
+      })
+    });
+  }
+```
+
 ### storeTableData
 Whether to cache the result of the `getTableData` function in the storage returned by `getDataStorage` function (default HTML5 `localStorage`). By default this result is cached on client side, which can be useful to reduce the amount of AJAX requests.
 * type: boolean
