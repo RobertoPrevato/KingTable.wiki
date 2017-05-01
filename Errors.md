@@ -290,10 +290,58 @@ When defining a custom view with `getItemTemplate` function, make sure that this
         name: "Squares",
         value: "squares",
         getItemTemplate: function () {
-          // NB: names in brackets are converted in the properties read from the items
+          // NB: names in curly braces are converted in the properties read from the items
           // (eventually formatted properties)
-          return "<li title=\"{{name}}\" style=\"background-color:{{color}}"></li>";
+          return "<li title=\"{{name}}\" style=\"background-color:{{color}}\"></li>";
         }
       }
     ]
 ```
+
+## 32
+Missing property for template. A template returned by a custom view `getItemTemplate` function contains a name in curly braces that does not exist inside an item that should be rendered.
+
+**How to resolve:**
+When defining a custom view with `getItemTemplate` function, make sure that this function returns a template HTML fragment compatible with table items.
+
+## 33
+Missing resolver in view configuration. A custom `view` is missing its `resolver` property.
+
+**How to resolve:**
+When defining a custom view for the Rich HTML builder, make sure that it contains a `resolver` property (this object must implement a `buildView` function).
+
+## 34
+Invalid extra views configuration (null or falsy value).
+
+**How to resolve:**
+Extra views must be configured as objects with `name` property.
+
+## 35
+Missing 'name' property in extra view configuration.
+
+**How to resolve:**
+Extra views must be configured as objects with `name` property.
+
+## 36
+Cannot retrieve an item by event data.
+
+**How to resolve:**
+Make sure that HTML elements generated for table items have 'kt-item' class.
+
+## 37
+Cannot retrieve an item by element data.
+
+**How to resolve:**
+Make sure that HTML elements generated for table items have 'data-ix' attribute.
+
+## 38
+Cannot obtain HTML from parameter.
+
+**How to resolve:**
+When defining an option for a custom view (for example, for a custom filters view), it should match the id of a `script` element contain an HTML fragment, or an HTML fragment itself, or a function returning an HTML fragment.
+
+## 39
+KingTable is not defined in global namespace. A function that requires the KingTable to be defined in global namespace was called when it wasn't.
+
+**How to resolve:**
+Make sure that `kingtable.js` library is loaded before loading the script that is causing exception.
