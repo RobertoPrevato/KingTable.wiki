@@ -220,8 +220,23 @@ The name that should be displayed inside the table header. By default, if not sp
 * type: string
 * default: == property name
 
+### secret
+Whether the column should be displayed at all. If true, the column is not displayed by table at all.
+* type: boolean
+* default: undefined
+
+### hidden
+Whether the column should be hidden. If true, the column is not displayed by default, but can still be made visible by user, using the columns menu (Rich HTML builder).
+* type: boolean
+* default: false
+
+### sortable
+Whether the column should allow sorting. This option affects only user interface: sorting can still be performed by programmer calling the `table.sortBy` method.
+* type: boolean
+* default: true
+
 ### type
-Allows to define the column type; used by the object KingTable.Schemas.DefaultByType. Beware that this value doesn't represent the default JavaScript types, but something more descriptive. For example, in javascript typeof [] gives "Object"; but the KingTable object analyzer is more specific, and returns "array" as property type. When obtaining the columns schema; the KingTable first  analyzes the structure of the first item inside its collection; then applies the default properties by found type.
+Allows to define the column type; used by the object KingTable.Schemas.DefaultByType. This value doesn't represent the default JavaScript types, but something more descriptive. For example, in javascript typeof [] gives "Object"; but the KingTable object analyzer is more specific, and returns "array" as property type. When obtaining the columns schema; the KingTable first analyzes the structure of the first item inside its collection; then applies the default properties by found type.
 * type: string
 * default: "text"
 
