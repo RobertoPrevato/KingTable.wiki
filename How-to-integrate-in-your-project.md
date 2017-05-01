@@ -14,7 +14,9 @@ When using the **.css** files inside the repository [**dist** folder](https://gi
 ### How to integrate with server side code
 The KingTable library defines an interface for HTTP requests and expected responses, in order to provide pagination and search out of the box.
 When performing AJAX calls to fetch data that requires server side pagination (and therefore, server side sorting and searching),
-it sends the information:
+it sends this information:
+
+> HTTP Request Payload
 ```js
 {
   "page": [number],        // page number
@@ -49,6 +51,7 @@ Example:
 }
 ```
 
+> Expected HTTP Response
 When receiving an AJAX response, it expects the following structure, if results are paginated server side:
 ```js
 {
@@ -56,5 +59,10 @@ When receiving an AJAX response, it expects the following structure, if results 
   total: [number] // the total count of items that respect the given filters, except pagination
 }
 ```
-If, instead, a collection is meant to be small and to not grow over time and doesn't require server side pagination, then the server may return an array of items.
-Please refer to the [working modes page](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes), for more information about the previous sentence.
+
+If, instead, a collection doesn't require server side pagination (won't grow over time), the server may simply return an array of items.
+
+In both cases, returned items can be either an [optimized collection](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes#optimized-collections) (array of arrays, where the first array contains property names, following arrays contain the items' values), or a simple collection.
+
+
+Please refer to the [working modes page](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes) for more information.
