@@ -106,3 +106,26 @@ Missing search properties. A text search must be performed, but there is no info
 **How to resolve:**
 Make sure that the array of properties names are fed to the FiltersManager. Check table `getSearchProperties` function.
 
+## 12
+LiveFilter feature not implemented.
+
+**How to resolve:**
+No action; avoid to call `setLiveFilter` function.
+
+## 13
+`getTableData` function was specified, but it is not returning a Promise or Promise-like object.
+
+**How to resolve:**
+Edit the `getTableData` function to return a Promise, or a compatible object. For example:
+
+```js
+  getTableData: function() {
+    return new Promise(function (resolve, reject) {
+      // TODO: implement your logic to fetch table specific data (an AJAX request?)
+      resolve({
+        types: ["A", "B", "C", "D", "E"],
+        statuses: ["1", "2", "3", "4", "5"]
+      })
+    });
+  }
+```
