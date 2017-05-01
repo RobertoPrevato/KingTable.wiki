@@ -1,6 +1,6 @@
 ## Implementing links to detail views
-The KingTable offers options to generate automatically links to detailed views: *detailRoute* and *getIdProperty*.
-The detail route is used to render an anchor tag pointing to a generated url, including the id. the getIdProperty is a function used to obtain the name of the property that should be used to get the ids of collection items. By default, "id", "_id", "guid" or "_guid" properties are used (case insensitive).
+The KingTable offers options to generate automatically links to detailed views: *detailRoute*, *idProperty*, *getIdProperty*.
+The detail route is used to render an anchor tag pointing to a generated url, including the id. The getIdProperty is a function used to obtain the name of the property that should be used to get the ids of collection items. By default, "id", "_id", "guid" or "_guid" properties are used (case insensitive).
 ```js
 //example of go to details options:
 var table = new KingTable({
@@ -14,9 +14,20 @@ var table = new KingTable({
   url: "/api/products",
   element: document.getElementById("table-container"),
   detailRoute: "/api/product/", //generates links to details view, to: /api/product/{{foo}}
-  getIdProperty: function () {
-    return "foo";//returns the name of the property that must be read, to obtain the items id
-  }
+  idProperty: "foo"
+})
+
+table.render();
+```
+
+Alternatively, instead of using *idProperty*, it's possible to specify a *getIdProperty* function.
+```js
+// or, specifying which property should be used as id:
+var table = new KingTable({
+  url: "/api/products",
+  element: document.getElementById("table-container"),
+  detailRoute: "/api/product/", //generates links to details view, to: /api/product/{{foo}}
+  getIdProperty: function() { return "foo"; }
 })
 
 table.render();
