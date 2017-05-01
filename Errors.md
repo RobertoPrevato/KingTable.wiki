@@ -55,7 +55,7 @@ Example:
 ```
 
 ## 6
-Returned object is not a catalog. The HTTP response obtained from the given url is not in a shape handled by KingTable library. When receiving an AJAX response, it expects the following structure, if results are paginated server side:
+Returned object is not a catalog. The response object returned by resolution of `getFetchPromise` Promise (an AJAX call by default) is not in a shape handled by KingTable library. When receiving an AJAX response, it expects either an array of items (fixed mode), or an object with the following structure:
 
 ```js
 {
@@ -65,6 +65,44 @@ Returned object is not a catalog. The HTTP response obtained from the given url 
 ```
 
 **How to resolve:**
-Two options:
-* if you can edit the server side code from which table items are fetched (...)
-* if you cannot edit the server side code from which table items are fetched (...)
+When returning a paginated set of results using AJAX, server side code should return a JSON object with this structure: { "items": _Array_, "total": _Number_ }.
+
+## 7
+Missing total items count in response object. The response object returned by resolution of `getFetchPromise` Promise (an AJAX call by default) is not in a shape handled by KingTable library. When receiving an AJAX response, it expects either an array of items (fixed mode), or an object with the following structure:
+
+```js
+{
+  items: [array], // array of items that respect the given filters (set of paginated results)
+  total: [number] // the total count of items that respect the given filters, except pagination
+}
+```
+
+This exception can be thrown also if "total" returned by server is not a number (for example, if it is a string).
+
+**How to resolve:**
+When returning a paginated set of results using AJAX, make sure that response object contains the total number of items, in a "total" property, as integer number.
+
+## 8
+Missing view configuration: `builder` option is undefined or falsy.
+
+**How to resolve:**
+Make sure that the table `builder` option is a valid string, matching one of configured `KingTable.builders`.
+
+## 9
+Missing views configuration: `KingTable.builders` is undefined or falsy.
+
+**How to resolve:**
+Make sure that the `KingTable.builders` property is not altered.
+
+## 10
+Missing view handler: configured `builder` option does not match any value in `KingTable.builders`.
+
+**How to resolve:**
+Make sure that the table `builder` option matches the name of a builder in `KingTable.builders`.
+
+## 11
+Missing search properties. A text search must be performed, but there is no information about what properties should be searched (array of strings). For example this may happen if `getSearchProperties` table function is overridden and it's not returning an array of strings.
+
+**How to resolve:**
+Make sure that the array of properties names are fed to the FiltersManager. Check table `getSearchProperties` function.
+
