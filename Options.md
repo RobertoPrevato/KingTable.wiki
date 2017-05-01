@@ -162,7 +162,7 @@ Allows to specify csv serialization options.
 * default: {}
 
 ### exportHiddenProperties
-Whether to include hidden properties while doing client-side export.
+Whether to include hidden properties in the output of client side export.
 * type: boolean
 * default: false
 
@@ -197,5 +197,15 @@ LRU cache max age in milliseconds - default 15 minutes (60*1e3*15 ms). Set to a 
 
 ### showAnchorTimestamp
 Whether the anchor timestamp should be shown or not, that is the time at which data for a given set of filters (page number, size, order by) was collected. This is important for usability: the user should know when the data he's seeing was fetched by her client.
+* type: boolean
+* default: true
+
+### collectionName
+The name of the collection used when generating output for the client side export feature (for example, for XML output).
+* type: string
+* default: "data"
+
+### searchSortingRules
+Whether to override normal sort by criteria, during textual search. KingTable client side algorithm for searching by string also sorts objects by relevance. Usually this is true full text search implementations. In other words, during a text search, values are sorted by relevance and not by normal "order by" criteria.
 * type: boolean
 * default: true
