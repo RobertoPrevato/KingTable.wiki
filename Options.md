@@ -76,6 +76,13 @@ Default selectable options for page size.
 * type: array of numbers
 * default: [10, 30, 50, 100, 200]
 
+### idProperty
+Allows to specify the name of the property that should be used as id of the items. This is used to generate links to details URLs, if the option `detailRoute` is used. For more information, see the [dedicated documentation](https://github.com/RobertoPrevato/KingTable/wiki/Common-tasks#implementing-links-to-detail-views).
+* type: string
+* default: null
+
+
+
 ### search
 Allows to define an initial text search.
 * type: string
@@ -167,14 +174,28 @@ The name of builder used to represent the table. This parameter must match a pro
 [How to implement custom table builders](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-custom-builders).
 
 ### getTableData
-Type: function, returning a Promise (or object that quacks like a Promise)
 Allows to define a function that returns data required to render the table itself.
-This is commonly necessary, for example, when an AJAX request is required to fetch filters information (e.g. an array of possible types for a `select` element, a minimum value for a selectable date, etc).
-By default, the result of the AJAX request is cached in the `localStorage`.
-* Extensibility point.
+This is commonly necessary, for example, when an AJAX request is required to fetch filters information; such as dictionaries or arrays of possible types for `select` elements, a minimum value for a selectable date, etc. If specified, the function must return a Promise object or an object that ['quacks' like one](https://en.wikipedia.org/wiki/Duck_typing); otherwise an exception is thrown.
+By default, the result of the AJAX request is cached using the HTML5 `localStorage`.
+* type: function
+* default: null
 
 ### storeTableData
-Type: boolean
-Whether to store the result of the `getTableData` function in the storage returned by `getDataStorage` function (default HTML5 `localStorage`).
+Whether to cache the result of the `getTableData` function in the storage returned by `getDataStorage` function (default HTML5 `localStorage`). By default this result is cached on client side, which can be useful to reduce the amount of AJAX requests.
+* type: boolean
+* default: true
 
-> TODO
+### lruCacheSize
+The size of LRU caching mechanism used to store page data, in other words how many sets of items per key can be stored. For further information, see the [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
+* type: number
+* default: 10
+
+### lruCacheMaxAge
+LRU cache max age in milliseconds - default 15 minutes (60*1e3*15 ms). Set to a value <= 0 to disable expiration. For further information, see the [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
+* type: number
+* default: 10
+
+### showAnchorTimestamp
+Whether the anchor timestamp should be shown or not, that is the time at which data for a given set of filters (page number, size, order by) was collected. This is important for usability: the user should know when the data he's seeing was fetched by her client.
+* type: boolean
+* default: true
