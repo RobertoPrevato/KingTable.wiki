@@ -73,7 +73,7 @@ The default column schema to use as a base for each column.
 ```
 
 ### allowSearch
-Whether to allow text search.
+Whether to allow text search. This option affects only user interface: search can still be performed by programmer calling the `table.search` method.
 * type: boolean
 * default: true
 
