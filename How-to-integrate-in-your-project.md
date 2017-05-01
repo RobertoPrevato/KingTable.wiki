@@ -8,7 +8,7 @@ When using the **.css** files inside the repository [**dist** folder](https://gi
 -->
 
 ## Dependencies
-* [OPEN iconic](https://github.com/iconic/open-iconic)
+* [Open Iconic](https://github.com/iconic/open-iconic)
 * [Native Promise, or native-compatible Promise polyfill](https://github.com/stefanpenner/es6-promise)
 
 ### How to integrate with server side code
