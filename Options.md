@@ -1,6 +1,8 @@
 Following is a list of options offered by KingTable library, including events and callback methods.
 
 * [Constructor options](https://github.com/RobertoPrevato/KingTable/wiki/Options#constructor-options)
+* [Columns options](https://github.com/RobertoPrevato/KingTable/wiki/Options#columns-options)
+* [Events](https://github.com/RobertoPrevato/KingTable/wiki/Options#events)
 
 ## Constructor options
 The KingTable constructor accepts two optional parameters: the first describes normal table options; while the second allows to override prototype methods upon instantiation.
