@@ -215,6 +215,30 @@ Whether to override normal sort by criteria, during textual search. KingTable cl
 ## Columns options
 Following is a description of columns options.
 
+### displayName
+The name that should be displayed inside the table header. By default, if not specified, the object property name is used. When instantiating a KingTable, it is possible to pass just the display name as column schema.
+* type: string
+* default: == property name
+
+### type
+Allows to define the column type; used by the object KingTable.Schemas.DefaultByType. Beware that this value doesn't represent the default JavaScript types, but something more descriptive. For example, in javascript typeof [] gives "Object"; but the KingTable object analyzer is more specific, and returns "array" as property type. When obtaining the columns schema; the KingTable first  analyzes the structure of the first item inside its collection; then applies the default properties by found type.
+* type: string
+* default: "text"
+
+The object KingTable.Schemas.DefaultByType is meant to be extended with custom logic; following what is returned by the default object analyzer.
+
+```js
+_.extend(KingTable.Schemas.DefaultByType, {
+  boolean: function (columnSchema, objSchema) {
+    return {
+      sortable: true,
+      html: function (item) { return "HTML FRAGMENT"; },
+      position: 990
+    };
+  }
+});
+```
+
 ## Events
 KingTable library includes an implementation of events emitter. Custom events are used to decouple business logic from presentation-specific logic. Following is a list of custom events raised by instances of KingTable.
 
