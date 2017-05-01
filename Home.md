@@ -19,6 +19,9 @@
 * [Handling of growing collections](https://github.com/RobertoPrevato/KingTable/wiki/Growing-collections).
 -->
 
+## Help
+* [Raised errors](https://github.com/RobertoPrevato/KingTable/wiki/Errors).
+
 # Source code and repository information
 * Source [code organization](https://github.com/RobertoPrevato/KingTable/wiki/Code-organization).
 <!--
