@@ -7,7 +7,7 @@ For example, in order to obtain the table shown in the examples and in the [colo
 
   var table = new KingTable({
     element: document.getElementById("my-table"),
-    url: "/api/colors",
+    data: COLORS_DATA, // if we were loading from server side --> url: "/api/colors"
     columns: {
       name: "Name",
       color: {
