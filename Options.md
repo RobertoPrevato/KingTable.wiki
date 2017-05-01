@@ -182,7 +182,7 @@ By default, the result of the AJAX request is cached using the HTML5 `localStora
 * type: function
 * default: null
 
-For example, imagine that your custom filters view need to display a `select` element with a series of options; and these options need to be fetched from server side.
+For example, imagine that your custom filters view need to display a `select` element with a series of options (types and statuses); and these options need to be fetched from server side.
 ```js
   getTableData: function() {
     return new Promise(function (resolve, reject) {
