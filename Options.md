@@ -117,6 +117,55 @@ The number of minimum search text length, required to trigger an actual text sea
 * type: number
 * default: 3
 
+### exportFormats
+Default export formats.
+* type: object
+* default:
+```js
+  exportFormats: [
+    {
+      name: "Csv",
+      format: "csv",
+      type: "text/csv",
+      cs: true  // client side
+    },
+    {
+      name: "Json",
+      format: "json",
+      type: "application/json",
+      cs: true  // client side
+    },
+    {
+      name: "Xml",
+      format: "xml",
+      type: "text/xml",
+      cs: true  // client side
+    }
+  ],
+```
+
+### prettyXml
+Whether to prettify xml when exporting, or not.
+* type: boolean
+* default: true
+
+### csvOptions
+Allows to specify csv serialization options.
+* type: object
+* default: {}
+
+### exportHiddenProperties
+Whether to include hidden properties while doing client-side export.
+* type: boolean
+* default: false
+
+### builder
+The name of builder used to represent the table. This parameter must match a property of the `KingTable.builders` object, otherwise an exception is risen.
+* type: string
+* default: "rhtml"
+
+[How to implement custom table builders](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-custom-builders).
+
 ### getTableData
 Type: function, returning a Promise (or object that quacks like a Promise)
 Allows to define a function that returns data required to render the table itself.
