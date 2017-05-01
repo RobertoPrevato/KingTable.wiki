@@ -129,3 +129,71 @@ Edit the `getTableData` function to return a Promise, or a compatible object. Fo
     });
   }
 ```
+
+## 14
+`getFetchPromise` did not return a value when resolving. The promise returned by `getFetchPromise` was resolved, but without any object.
+
+**How to resolve:**
+When resolving the promise returned by `getFetchPromise` function, pass an array of results or a catalog object.
+
+## 15
+Missing regional. The `lang` table option does not match any regional definition inside `KingTable.regional` object.
+
+**How to resolve:**
+Make sure that the `lang` table option is a string matching the name of a property inside `KingTable.regional` object. See [documentation on how to implement localization](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-localization).
+
+## 16
+Invalid `columns` option.
+
+**How to resolve:**
+Make sure that the `columns` table option is either an object with properties matching the name of items properties, or an array of objects.
+
+## 17
+Missing `name` in column option. The `columns` table option was defined as an array of objects. At least one of these objects doesn't have a 'name' property.
+
+**How to resolve:**
+When using a `columns` option in the shape of an array, make sure that all its items have a `name` property.
+
+## 18
+Column name defined in options, not found inside data items. A column name was defined inside `columns` option, but was not found inside results items.
+
+**How to resolve:**
+Make sure that the `columns` option is compatible with the structure of items fed to the table.
+
+## 19
+Column does not exist. A column name was used for a function, but the column is not found among table columns.
+
+**How to resolve:**
+Make sure to call the function that is throwing exception with names of columns that exist in the table.
+
+## 20
+Missing columns information (properties not initialized). A function was called when the table columns were not initialized, yet; and that function requires columns information.
+
+**How to resolve:**
+Make sure to call the function that is throwing exception when columns information are available for the table.
+
+## 21
+Missing view configuration for Rich HTML builder. A `view` option for the Rich HTML builder is not a string.
+
+**How to resolve:**
+Make sure that `view` option for the table (propagated to its Rich HTML builder) is a string that matches the name of one of the items in Rich HTML builder `views` option.
+
+## 22
+Missing view resolver for Rich HTML builder. The `view` option of the Rich HTML builder does not match the name of an object defined in `views` option.
+
+**How to resolve:**
+Make sure that `view` option for the table (propagated to its Rich HTML builder) is a string that matches the name of one of the items in Rich HTML builder `views` option.
+
+## 23
+Invalid resolver for Rich HTML builder view. The `resolver` property of the configured view must either be an object with `buildView` function; or an instantiable object whose prototype contains a `buildView` function. Such function is called with *table*, *data* and *columns* parameters. 
+
+```js
+  view: "foo",
+  views: [
+    {name:"gallery", resolver: KingTableRhGalleryViewResolver},
+    {name:"foo", resolver: FooViewResolver}
+  ],
+```
+
+**How to resolve:**
+Make sure that `resolver` object of a configured view implements a `buildView` function.
