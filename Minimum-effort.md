@@ -1,10 +1,8 @@
 One of the main objectives of the KingTable library is to allow the implementation of administrative tables with the minimum amount of effort from the developer; especially on the client side.
 
-For example, in order to obtain the table shown in the examples and in the [colors demo](https://robertoprevato.github.io/demos/kingtable/colors.html), this is the amount of client code which is required:
+For example, in order to obtain the table shown in the examples and in the [colors demo](https://robertoprevato.github.io/demos/kingtable/colors.html), this is the amount of required client code:
 
 ```javascript
-(function () {
-
   var table = new KingTable({
     element: document.getElementById("my-table"),
     data: COLORS_DATA, // if we were loading from server side --> url: "/api/colors"
@@ -29,9 +27,8 @@ For example, in order to obtain the table shown in the examples and in the [colo
   });
 
   table.render();
-})()
 ```
 
-Notice how for the most part, this information simply consists of the display names of the columns. The built table offers pagination controls, search field; a menu to hide the columns; a menu to export the displayed results in csv, json and xml formats.
+Notice how for the most part, this information simply consists of the display names of the columns. The built table offers pagination controls, search field; a menu to hide the columns; a menu to export the displayed results in csv, json and xml formats. Caching mechanism for filters, table related data and [fetched collections](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
 
 And this is not everything: for collections that don't require server side pagination ([fixed tables](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes)), the KingTable library takes care also of the client side pagination and search functionality, without any input from the programmer.
