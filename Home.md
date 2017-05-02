@@ -12,7 +12,9 @@
 * How to [implement localization](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-localization).
 * How to [implement custom table tools](https://github.com/RobertoPrevato/KingTable/wiki/Table-tools).
 * How to [override base functions](https://github.com/RobertoPrevato/KingTable/wiki/Override-base-functions).
+<!--
 * How to [implement custom filters](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-custom-filters).
+-->
 * How to [implement custom event handlers](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-event-handlers).
 * [Custom views](https://github.com/RobertoPrevato/KingTable/wiki/Custom-views).
 * [Themes](https://github.com/RobertoPrevato/KingTable/wiki/Themes).
