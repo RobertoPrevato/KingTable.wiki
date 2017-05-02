@@ -95,7 +95,7 @@ Currently, the KingTable library supports these kinds of menu items:
     type: "checkbox",
     attr: { // any attribute to add to the generated html
       "name": "input-attribute",  // input attribute
-      "class": "visibility-check"
+      "class": "your-name-of-choice"
     }
   },
 
@@ -107,7 +107,7 @@ Currently, the KingTable library supports these kinds of menu items:
     value: "some-value", // this is the radio value; and is required
     attr: { // any attribute to add to the generated html
       "name": "input-attribute",  // input attribute
-      "class": "visibility-check"
+      "class": "your-name-of-choice"
     }
   },
 ```
