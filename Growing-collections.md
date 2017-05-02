@@ -13,7 +13,7 @@ A possible solution to handle this situation would be to use WebSockets, keep a 
 The solution adopted for the KingTable consists of a `timestamp` filter: when performing AJAX requests to fetch items, the table includes the timestamp of the first time the table was rendered. If the user clicks the `refresh` icon, this timestamp is refreshed; but otherwise it's kept unchanged. Server side logic can be implemented to return only the items that existed _before_ this timestamp. This way, even if a table has 20 new items every minute, the pagination doesn't change until the user actively refreshes the page, or clicks on the refresh button. 
 
 ## Default behavior
-By default, when refreshing the web page this timestamp filter is restored from client cache; however the user sees on screen this value and can decide when to refresh the table. The filter also expires every `15 minutes`.
+By default, when refreshing the web page this timestamp filter is restored from client cache; however the user sees on screen this value and can decide when to refresh the table.
 
 ## How the server logic should handle the timestamp
 The server should handle a timestamp coming from client side, returning only those items that existed _before_ this time. If the timestamp is not included in the web request, it should ignore it.
