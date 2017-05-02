@@ -267,6 +267,25 @@ Allows to define a function to decorate item HTML elements. The function must re
     },
 ```
 
+### filtersView
+Allows to define a custom filters view. The parameter can be:
+* the `id` of a script tag with type "text/html", containing the filter view HTML
+* a function returning an HTML fragment
+
+When specified, the default Rich HTML builder adds an "Advanced filters" button to the interface and allows to hide/show the filters view.
+* type: string or function
+* default: null
+
+### filtersViewExpandable
+Whether the custom filters view can be hidden/shown, clicking an "Advanced filters" button. If false, the custom filters view is always displayed below pagination controls.
+* type: boolean
+* default: true
+
+### filtersViewOpen
+Whether the custom filters view should be immediately visible. This option is ignored if `filtersViewExpandable` is set to false.
+* type: boolean
+* default: false
+
 ## Columns options
 Following is a description of columns options.
 
