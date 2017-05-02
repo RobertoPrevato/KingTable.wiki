@@ -293,6 +293,13 @@ Allows to define custom tools, to be rendered in table menu.
 
 Refer to [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/Table-tools) for detailed information.
 
+### prepTools
+Allows to define a function to alter tools schema, before menu rendering.
+* type: function
+* default: null
+
+The function is called in the context of table builder, with menu schema as first parameter. It can alter this array before menu is rendered (for example, sorting the array, adding or removing items).
+
 ## Columns options
 Following is a description of columns options.
 
