@@ -40,7 +40,7 @@ Then, defaults by name are used whenever needed.
   });
 ```
 
-[Live demo](https://robertoprevato.github.io/demos/kingtable/default-by-name.html);
+[Live demo](https://robertoprevato.github.io/demos/kingtable/default-by-name.html).
 
 ## KingTable.Schemas.DefaultByType
 `KingTable.Schemas.DefaultByType` allows to define default `columns` properties by property type. Column type doesn't represent the default JavaScript types, but something more descriptive. For example, in JavaScript `typeof []` gives `"Object"`; but the KingTable object analyzer is more specific, and returns "array" as property type. When defining table columns, it's possible to define arbitrary type names, and define default properties by type inside `KingTable.Schemas.DefaultByType`.
@@ -81,4 +81,4 @@ Then, use `thumbnail` type whenever needed.
   });
 ```
 
-[Live demo](https://robertoprevato.github.io/demos/kingtable/default-by-type.html);
+[Live demo](https://robertoprevato.github.io/demos/kingtable/default-by-type.html).
