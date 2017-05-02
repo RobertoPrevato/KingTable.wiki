@@ -286,6 +286,13 @@ Whether the custom filters view should be immediately visible. This option is ig
 * type: boolean
 * default: false
 
+### tools
+Allows to define custom tools, to be rendered in table menu.
+* type: function or array
+* default: null
+
+Refer to [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/Table-tools) for detailed information.
+
 ## Columns options
 Following is a description of columns options.
 
