@@ -17,6 +17,19 @@ To see the default table options, analyze the `KingTable.defaults` object.
 
 Following documentation lists normal options, passed with the first parameter.
 
+### id
+Table id. This parameter is important if more than one table for a given URL are displayed in the same page. It allows to generate unique keys for caching of filters and data related to a given table.
+* type: string
+* default: null
+
+NB:
+```js
+var a = new KingTable({ id: "one" });
+
+// getMemoryKey is a function used internally to obtain keys to cache data for a table
+var key = a.getMemoryKey("foo"); // --> "one:/rhtml-schemas.kt:::foo"
+```
+
 ### lang
 Table language. This parameter must match a property of the `KingTable.regional` object, otherwise an exception is risen.
 * type: string
