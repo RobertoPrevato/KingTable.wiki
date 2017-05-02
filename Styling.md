@@ -27,9 +27,6 @@ For example:
 }
 ```
 
-### Use id property
-Use the `id` option when instantiating the KingTable: the HTML builder will automatically set the same `id` to the generated HTML element. This allows to easily style the table by `#id`.
-
 ## Styling gallery views
 It is recommended to style the gallery view in such a way that generated elements occupy the same space on the page. For example:
 ```less
@@ -44,3 +41,6 @@ It is recommended to style the gallery view in such a way that generated element
   }
 }
 ```
+
+## Use id property
+Use the `id` option when instantiating the KingTable: the HTML builder will automatically set the same `id` to the generated HTML element. This allows to easily style the table by `#id`.
