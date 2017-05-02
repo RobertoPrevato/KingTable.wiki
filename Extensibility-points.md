@@ -16,7 +16,7 @@ It's necessary to display items with decimal amount and currency in several tabl
 ```
 
 **Solution**:
-Solution using `KingTable.Schemas.DefaultByName`.
+Using `KingTable.Schemas.DefaultByName`.
 
 ```js
   // extend schemas with default configuration by property name
@@ -36,3 +36,7 @@ Solution using `KingTable.Schemas.DefaultByName`.
     }
   });
 ```
+
+## KingTable.Schemas.DefaultByType
+`KingTable.Schemas.DefaultByType` allows to define default `columns` properties by property type.
+> TODO
