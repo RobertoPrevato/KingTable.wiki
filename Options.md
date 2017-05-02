@@ -268,6 +268,11 @@ _.extend(KingTable.Schemas.DefaultByType, {
 });
 ```
 
+### autoHighlightSearchProperties
+Whether values that generate search match should be automatically highlighted by table builder, or not.
+* type: boolean
+* default: true
+
 ## Events
 KingTable library includes an implementation of events emitter. Custom events are used to decouple business logic from presentation-specific logic. Following is a list of custom events raised by instances of KingTable.
 
