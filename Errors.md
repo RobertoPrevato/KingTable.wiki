@@ -345,3 +345,15 @@ KingTable is not defined in global namespace. A function that requires the KingT
 
 **How to resolve:**
 Make sure that `kingtable.js` library is loaded before loading the script that is causing exception.
+
+## 40
+Tools is not an array or a function returning an array. A `tools` option was defined, but it's not an array or a function returning an array.
+
+**How to resolve:**
+`tools` option must be an array or a function returning an array.
+
+## 41
+`prepTools` option is not a function.
+
+**How to resolve:**
+`prepTools` option must be a function. It gets called in the context of the builder and with array of menu schema as parameter.
