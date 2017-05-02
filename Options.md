@@ -246,6 +246,27 @@ Whether values that generate search match should be automatically highlighted by
 * type: boolean
 * default: true
 
+### onItemClick
+Allows to define a click event handler, for the click on items elements. The event handler automatically receive the item of the clicked element as input.
+* type: function
+* default: null
+
+```js
+    onItemClick: function (item, e) {
+      console.log(item);
+    },
+```
+
+### itemDecorator
+Allows to define a function to decorate item HTML elements. The function must return an object that is used to generate attributes for the HTML element of each item.
+
+```js
+    itemDecorator: function (item) { 
+      // allows to define HTML properties for each item
+      return {"style": "background-color: " + item.color};
+    },
+```
+
 ## Columns options
 Following is a description of columns options.
 
