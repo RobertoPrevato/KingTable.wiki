@@ -10,7 +10,6 @@
 * [LRU cache](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
 * [Extensibility points](https://github.com/RobertoPrevato/KingTable/wiki/Extensibility-points).
 * How to [implement localization](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-localization).
-<!--
 * How to [implement custom table tools](https://github.com/RobertoPrevato/KingTable/wiki/Table-tools).
 * How to [override base functions](https://github.com/RobertoPrevato/KingTable/wiki/Override-base-functions).
 * How to [implement custom filters](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-custom-filters).
@@ -19,13 +18,10 @@
 * [Themes](https://github.com/RobertoPrevato/KingTable/wiki/Themes).
 * [Styling recommendations](https://github.com/RobertoPrevato/KingTable/wiki/Styling).
 * [Handling of growing collections](https://github.com/RobertoPrevato/KingTable/wiki/Growing-collections).
--->
 
 ## Help
 * [Raised errors](https://github.com/RobertoPrevato/KingTable/wiki/Errors).
 
 # Source code and repository information
 * Source [code organization](https://github.com/RobertoPrevato/KingTable/wiki/Code-organization).
-<!--
 * [Set up a development environment](https://github.com/RobertoPrevato/KingTable/wiki/Set-up-a-development-environment).
--->
