@@ -22,6 +22,8 @@ Table id. This parameter is important if more than one table for a given URL are
 * type: string
 * default: null
 
+If an `id` is not specified, memory keys are generated on the basis of page URL (including hash).
+
 NB:
 ```js
 var a = new KingTable({ id: "one" });
