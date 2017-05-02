@@ -21,7 +21,7 @@
 -->
 * [Themes](https://github.com/RobertoPrevato/KingTable/wiki/Themes).
 * [Styling recommendations](https://github.com/RobertoPrevato/KingTable/wiki/Styling).
-* [Handling of growing collections](https://github.com/RobertoPrevato/KingTable/wiki/Growing-collections).
+* [Handling of fast growing collections](https://github.com/RobertoPrevato/KingTable/wiki/Growing-collections).
 
 ## Help
 * [Raised errors](https://github.com/RobertoPrevato/KingTable/wiki/Errors).
