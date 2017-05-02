@@ -43,4 +43,4 @@ It is recommended to style the gallery view in such a way that generated element
 ```
 
 ## Use id property
-Use the `id` option when instantiating the KingTable: the HTML builder will automatically set the same `id` to the generated HTML element. This allows to easily style the table by `#id`.
+Use the `id` option when instantiating the KingTable: the HTML builder will automatically set the same `id` to the generated HTML element. This allows to easily style the table by its `#id`.
