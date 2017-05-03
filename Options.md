@@ -78,6 +78,51 @@ Allows to specify a table caption. Displaying the table caption is responsibilit
 * type: string
 * default: null
 
+### beforeRender
+Function called before each table render. The callback is called without arguments, in the context of the instance of KingTable. This option is used regardless of builder type (plain text, HTML, Rich HTML or a custom one).
+* type: function
+* default: void function
+
+### afterRender
+Function called after each table render. The callback is called without arguments, in the context of the instance of KingTable. This option is used regardless of builder type (plain text, HTML, Rich HTML or a custom one).
+* type: function
+* default: void function
+
+### onFetchStart
+Function called before fetching data to display on a table. The callback is called without arguments, in the context of the instance of KingTable.
+* type: function
+* default: void function
+
+### onFetchDone
+Function called after successful fetching data to display on a table. The callback is called with response object from the fetcher promise, in the context of the instance of KingTable.
+* type: function
+* default: void function
+
+### onFetchFail
+Function called after failure in fetching data to display on a table. The callback is called without arguments, in the context of the instance of KingTable.
+* type: function
+* default: void function
+
+### onFetchEnd
+Function called always at the end of a promise to fetch data. The callback is called without arguments, in the context of the instance of KingTable.
+* type: function
+* default: void function
+
+### onSearchEmpty
+Function called when the text search is emptied. The callback is called without arguments, in the context of the instance of KingTable.
+* type: function
+* default: void function
+
+### onSearchStart
+Function called when the text search starts. The callback is called with search string as input parameter, in the context of the instance of KingTable.
+* type: function
+* default: void function
+
+### prepareData
+Function called to alter the data fed to the KingTable, with the data as argument. This function can be used to alter items fed to the collection.
+* type: function
+* default: void function
+
 ### page
 Initial page number. **NB**: by default, page number is cached in localStorage and restored upon page refresh. If caching of filters is enabled (default), this option is used only the first time a table is rendered.
 * type: number
@@ -97,8 +142,6 @@ Default selectable options for page size.
 Allows to specify the name of the property that should be used as id of the items. This is used to generate links to details URLs, if the option `detailRoute` is used. For more information, see the [dedicated documentation](https://github.com/RobertoPrevato/KingTable/wiki/Common-tasks#implementing-links-to-detail-views).
 * type: string
 * default: null
-
-
 
 ### search
 Allows to define an initial text search.
