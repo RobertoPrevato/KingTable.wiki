@@ -18,9 +18,9 @@
 * How to [implement custom event handlers](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-event-handlers).
 
 * [Custom views](https://github.com/RobertoPrevato/KingTable/wiki/Custom-views).
-
+<!--
 * [Custom builders](https://github.com/RobertoPrevato/KingTable/wiki/Custom-builders).
-
+-->
 * [Themes](https://github.com/RobertoPrevato/KingTable/wiki/Themes).
 
 * [Styling recommendations](https://github.com/RobertoPrevato/KingTable/wiki/Styling).
