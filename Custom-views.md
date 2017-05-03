@@ -41,3 +41,6 @@ var view = {
 
 KingTable.RichHtmlBuilder.defaults.views.push(view);
 ```
+
+### Notes
+The selected view for each table is automatically cached and restored by KingTable library, so it's persisted upon page refresh.
