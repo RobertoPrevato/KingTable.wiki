@@ -1,5 +1,9 @@
 The KingTable library offers several extensibility points, to simplify the programmer's life. Following paragraphs describe them.
 
+* [KingTable.Schemas.DefaultByName](https://github.com/RobertoPrevato/KingTable/wiki/Extensibility-points#kingtableschemasdefaultbyname)
+* [KingTable.Schemas.DefaultByType](https://github.com/RobertoPrevato/KingTable/wiki/Extensibility-points#kingtableschemasdefaultbytype)
+* [Rich HTML Builder callbacks.](https://github.com/RobertoPrevato/KingTable/wiki/Extensibility-points#rich-html-builder-callbacks)
+
 ## KingTable.Schemas.DefaultByName
 `KingTable.Schemas.DefaultByName` allows to define default `columns` properties by property name.
 
