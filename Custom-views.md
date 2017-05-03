@@ -1,6 +1,6 @@
 This page describes how to create custom views, to be used by default Rich HTML table builder.
 
-1. Define a resolver object implementing required interface
+## 1. Define a resolver object implementing required interface
 Custom views for default RHTML builder must implement a `resolver`: that is an object that creates and HTML view, given table, columns and data information. A `resolver` can be either an instantiable object, or a plain JavaScript object, and must implement a method: `buildView(table, columns, data)`.
 
 ```js
@@ -17,7 +17,7 @@ MyCustomViewResolver.prototype.buildView = function(table, columns, data) {
 };
 ```
 
-2. Use the custom resolver
+## 2. Use the custom resolver
 Create a view definition that utilizes the custom resolver: either when instantiating a KingTable, or editing the tables globally.
 
 To use a custom view with a specific table:
