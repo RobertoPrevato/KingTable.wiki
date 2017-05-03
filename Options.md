@@ -123,6 +123,14 @@ Function called to alter the data fed to the KingTable, with the data as argumen
 * type: function
 * default: void function
 
+**Example:**
+Alter items adding a `foo` property.
+```js
+   prepareData: function (data) {
+      data.forEach(function(i) { i.foo = "FOO"; });
+   },
+```
+
 ### page
 Initial page number. **NB**: by default, page number is cached in localStorage and restored upon page refresh. If caching of filters is enabled (default), this option is used only the first time a table is rendered.
 * type: number
