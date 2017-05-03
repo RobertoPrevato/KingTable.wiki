@@ -118,6 +118,21 @@ Function called when the text search starts. The callback is called with search 
 * type: function
 * default: void function
 
+### onLayoutRender
+Only for RHTML Builder. Callback fired when the table layout is rendered, with root element as parameter.
+* type: function
+* default: undefined
+
+### onFiltersRender
+Only for RHTML Builder. Callback fired when the table layout is rendered, with custom filters view element as parameter.
+* type: function
+* default: undefined
+
+### onViewUpdate
+Only for RHTML Builder. Callback fired when the table view is updated, with custom filters view element as parameter.
+* type: function
+* default: undefined
+
 ### prepareData
 Function called to alter the data fed to the KingTable, with the data as argument. This function can be used to alter items fed to the collection.
 * type: function
