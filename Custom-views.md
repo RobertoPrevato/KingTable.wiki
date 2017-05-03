@@ -23,6 +23,7 @@ Create a view definition that utilizes the custom resolver: either when instanti
 To use a custom view with a specific table:
 ```js
   var table = new KingTable({
+    // {...} other required options
     extraViews: [
       {
         name: "My View", // --> used as display name in built menu
@@ -40,6 +41,21 @@ var view = {
 };
 
 KingTable.RichHtmlBuilder.defaults.views.push(view);
+```
+
+## How to override default views
+To override completely views for an instance of KingTable, use the `views` option instead of `extraViews`. This way, the default table and gallery views are removed completely.
+
+```js
+  var table = new KingTable({
+    // {...} other required options
+    views: [
+      {
+        name: "My View", // --> used as display name in built menu
+        resolver: MyCustomViewResolver
+      }
+    ]
+  })
 ```
 
 ### Notes
