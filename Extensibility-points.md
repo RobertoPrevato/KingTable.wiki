@@ -82,3 +82,27 @@ Then, use `thumbnail` type whenever needed.
 ```
 
 [Live demo](https://robertoprevato.github.io/demos/kingtable/default-by-type.html).
+
+## Rich HTML Builder callbacks
+The default Rich HTML Builder offers some callbacks to apply custom HTML logic to the table, upon render. These callbacks can be configured using table options parameter.
+
+### onLayoutRender
+Callback fired when the table layout is rendered, with root element as parameter.
+
+### onFiltersRender
+Callback fired when the table layout is rendered, with custom filters view element as parameter.
+
+### onViewUpdate
+Callback fired when the table view is updated, with custom filters view element as parameter.
+
+```js
+    onLayoutRender: function (rootEl) {
+      console.log("On layout render", rootEl);
+    },
+    onFiltersRender: function (filtersViewEl) {
+      console.log("On filters view render", filtersViewEl);
+    },
+    onViewUpdate: function (viewEl) {
+      console.log("On view update", viewEl);
+    },
+```
