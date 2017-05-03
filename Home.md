@@ -16,9 +16,8 @@
 * How to [implement custom filters](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-custom-filters).
 -->
 * How to [implement custom event handlers](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-event-handlers).
-<!--
 * [Custom views](https://github.com/RobertoPrevato/KingTable/wiki/Custom-views).
--->
+* [Custom builders](https://github.com/RobertoPrevato/KingTable/wiki/Custom-builders).
 * [Themes](https://github.com/RobertoPrevato/KingTable/wiki/Themes).
 * [Styling recommendations](https://github.com/RobertoPrevato/KingTable/wiki/Styling).
 * [Handling of fast growing collections](https://github.com/RobertoPrevato/KingTable/wiki/Growing-collections).
