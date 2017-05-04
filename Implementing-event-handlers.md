@@ -1,5 +1,5 @@
 ## How to define custom event handlers
-The KingTable offers a strategy to define custom event handlers that is stylistically adopted from Backbone library.
+The KingTable offers a strategy to define custom event handlers.
 For example:
 ```html
   <script id="custom-filters" type="text/html">
