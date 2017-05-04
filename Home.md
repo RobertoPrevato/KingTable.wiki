@@ -2,6 +2,7 @@
 * How to [integrate in your project](https://github.com/RobertoPrevato/KingTable/wiki/How-to-integrate-in-your-project).
 * [Working modes](https://github.com/RobertoPrevato/KingTable/wiki/Working-modes).
 * [Minimum effort objective](https://github.com/RobertoPrevato/KingTable/wiki/Minimum-effort).
+* [Browsers support](https://github.com/RobertoPrevato/KingTable/wiki/Browsers-support).
 * [List of features](https://github.com/RobertoPrevato/KingTable/wiki/Features).
 * [List of options](https://github.com/RobertoPrevato/KingTable/wiki/Options), including events and callback methods.
 
