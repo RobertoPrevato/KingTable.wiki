@@ -2,13 +2,14 @@ KingTable library has been tested successfully with the following browsers:
 
 | Browser  | Support |
 |----------|---------|
-| Chrome 58| Perfect |
-| Firefox  | Perfect |
-| Opera    | Perfect |
-| Edge     | Perfect |
-| IE 11    | Perfect |
-| IE 10    | Good (minor lack of features - sorting clicking on columns does not work) |
+| Chrome 58 on Windows 10 | Perfect |
+| Chrome 55 on Ubuntu 16.04 | Perfect |
+| Firefox 50.1 on Ubuntu 16.04 | Perfect |
+| Opera 44 on Ubuntu 16.04   | Perfect |
+| Edge on Windows 10    | Perfect |
+| IE 11 on Windows 10    | Perfect |
+| IE 10 on Windows 7   | Good (minor lack of features - sorting clicking on columns does not work) |
 | Safari on iPhone7 | Perfect |
-| Android browser | Perfect |
+| ASUS Browser 2.1 on ZenFone2 | Perfect |
 
-NB: here "Perfect" means "Work as intended by design".
+**NB:** here "Perfect" means: "work as intended by design".
