@@ -1,6 +1,6 @@
 ## How to define custom event handlers
 The KingTable offers a strategy to define custom event handlers.
-For example:
+For example, given a custom filters view:
 ```html
   <script id="custom-filters" type="text/html">
     <div>
@@ -15,7 +15,7 @@ For example:
   </script>
 ```
 
-Then, define event handlers for button-a and button-b, this way:
+To define event handlers for `#button-a` and `#button-b`, it's sufficient to:
 ```js
   var table = new KingTable({
     url: "...",
@@ -23,8 +23,7 @@ Then, define event handlers for button-a and button-b, this way:
     events: {
       "click #button-a": function (e) {
         //this is the instance of KingTable
-        //e is the instance of jQuery event
-        //to obtain the clicked element, use e.currentTarget
+        //e is the instance of Event
       },
       "click #button-b": function (e) {
         //button-b click event handler
@@ -36,7 +35,7 @@ Then, define event handlers for button-a and button-b, this way:
   });
 ```
 
-Another possible notation, like in Backbone library, is:
+Another possible notation, is:
 ```js
   var table = new KingTable({
     url: "...",
