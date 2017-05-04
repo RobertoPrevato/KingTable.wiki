@@ -12,4 +12,4 @@ KingTable library has been tested successfully with the following browsers:
 | Safari on iPhone7 | Perfect |
 | ASUS Browser 2.1 on ZenFone2 | Perfect |
 
-**NB:** here "Perfect" means: "work as intended by design".
+_Here "Perfect" means: "work as intended by design"._
