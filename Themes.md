@@ -1,4 +1,5 @@
 The KingTable library includes different themes, available in the **.css** files inside the repository [**dist** folder](https://github.com/RobertoPrevato/KingTable/tree/master/dist/styles):
+
 [![Themes](https://robertoprevato.github.io/demos/kingtable/images/themes.gif)](https://robertoprevato.github.io/demos/kingtable/colors.html)
 
 The file **kingtable.css** contains all themes; but it is recommended to optimize your solution, by using the file: **kingtable.core.css** that includes only the basic "flatwhite" theme; and eventually add the specific .css files of the desired themes.
