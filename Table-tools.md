@@ -1,7 +1,6 @@
 The KingTable library allows to implement custom tools easily. Using the `tools` option, is possible to define new menus that will be displayed in the table menu, under the cog icon.
 
-![Tools](https://robertoprevato.github.io/demos/jqkingtable/images/tools.gif)
-_Picture from the previous version of the library, the design didn't change._
+![Tools](https://robertoprevato.github.io/demos/kingtable/images/tools.gif)
 
 This example shows how to add an additional menu:
 ```js
@@ -72,8 +71,7 @@ This example shows how to implement sub menus:
   }
 ```
 
-![Submenus](https://robertoprevato.github.io/demos/jqkingtable/images/submenus.png)
-_Picture from the previous version of the library, the design didn't change._
+![Submenus](https://robertoprevato.github.io/demos/kingtable/images/custom-tools.png)
 
 Currently, the KingTable library supports these kinds of menu items:
 ```js
