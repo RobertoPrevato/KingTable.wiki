@@ -4,6 +4,7 @@ Following diagrams illustrate the concepts behind this caching mechanism and how
 ## Abstract
 In modern web applications, HTML controls are commonly built depending on users' interaction and data is fetched as it becomes necessary to create specific HTML views. Following diagram illustrates an example of this scenario, where specific HTML views are built depending on URL (could be "#/hash", browser history, query string, whatever) and a user navigates between items list view and item details view, in an administrative interface.
 
+### Simple approach
 ![Simple implementation](https://robertoprevato.github.io/demos/kingtable/images/simple-implementation.png)
 
 1. User navigates to a products list page
@@ -15,6 +16,7 @@ In modern web applications, HTML controls are commonly built depending on users'
 
 When users navigate frequently between documents lists (table) and item details, HTML controls may be rebuilt frequently, making this implementation quite inefficient.
 
+### A better approach
 A better approach is as follows:
 ![Better implementation](https://robertoprevato.github.io/demos/kingtable/images/better-implementation.png)
 
