@@ -78,6 +78,11 @@ Allows to specify a table caption. Displaying the table caption is responsibilit
 * type: string
 * default: null
 
+### emptyValue
+The string representation of `null` and `undefined` values.
+* type: string
+* default: ""
+
 ### beforeRender
 Function called before each table render. The callback is called without arguments, in the context of the instance of KingTable. This option is used regardless of builder type (plain text, HTML, Rich HTML or a custom one).
 * type: function
