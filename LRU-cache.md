@@ -1,1 +1,36 @@
-> TODO
+The KingTable library implements a Least Recently Used (LRU) caching mechanism, to reduce the amount of AJAX requests and improve users' experience.
+Following diagrams illustrate the concepts behind this caching mechanism and how it is implemented.
+
+## Abstract
+In modern web applications, HTML controls are commonly built depending on users' interaction and data is fetched as it becomes necessary to create specific HTML views. Following diagram illustrates an example of this scenario, where specific HTML views are built depending on URL (could be "#/hash", browser history, query string, whatever) and a user navigates between items list view and item details view, in an administrative interface.
+
+![Simple implementation](https://robertoprevato.github.io/demos/kingtable/images/simple-implementation.png)
+
+1. User navigates to a products list page
+2. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
+3. User clicks on a link to an item's details view
+4. An item details view must be rendered, so the client performs AJAX request to fetch item details; when response comes, it displays the details view
+5. User navigates back to items' list page;
+6. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
+
+When users navigate frequently between documents lists (table) and item details, HTML controls may be rebuilt frequently, making this implementation quite inefficient.
+
+A better approach is as follows:
+![Better implementation](https://robertoprevato.github.io/demos/kingtable/images/better-implementation.png)
+
+1. User navigates to a products list page
+2. A table must be rendered, so the client:
+3. first checks if is there recent data with same 
+filters available? If so, it uses it directly, otherwise it performs AJAX request to fetch items list; when response comes, it caches the response and displays the table of items
+3. User clicks on a link to an item's details view
+4. An item details view must be rendered, so the client performs AJAX request to fetch item details; when response comes, it displays the details view
+5. User navigates back to items' list page;
+6. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
+
+Of course the same applies to item details view, but here for the sake of simplicity, the caching logic is displayed only for the table control.
+
+---
+![LRU Caching](https://robertoprevato.github.io/demos/kingtable/images/lru-caching-01.png)
+
+1. A user visits a page;
+2. The client (browser) downloads static files from web server and builds the web interface. While building the interface, JavaScript logic triggers AJAX requests to fetch data to build portions of the page
