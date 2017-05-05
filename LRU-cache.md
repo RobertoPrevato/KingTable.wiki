@@ -31,10 +31,15 @@ filters available? If so, it uses it directly, otherwise it performs AJAX reques
 7. User navigates back to items' list page;
 8. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
 
-Of course the same applies to item details view, but here for the sake of simplicity, the caching logic is displayed only for the table control.
+Of course the same applies to item details view, but here for the sake of simplicity, the caching logic is displayed only for the table control. The KingTable library takes care of the tables, only.
+
+### Closer look to caching for tables
+![Table detail](https://robertoprevato.github.io/demos/kingtable/images/table-cache-detail.png)
 
 ---
 ![LRU Caching](https://robertoprevato.github.io/demos/kingtable/images/lru-caching-01.png)
 
+<!--
 1. A user visits a page;
 2. The client (browser) downloads static files from web server and builds the web interface. While building the interface, JavaScript logic triggers AJAX requests to fetch data to build portions of the page
+-->
