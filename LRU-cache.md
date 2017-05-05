@@ -14,11 +14,11 @@ In modern web applications, HTML controls are commonly built depending on users'
 6. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
 
 When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, making this implementation slightly inefficient. If data is not supposed to change every few seconds, why client should download data to build the interface every few seconds?
-
+<!--
 > Ehi, can't I just use HTTP GET and `cache-control` header!?
 
 One could use HTTP GET and `cache-control` header to cache contents on the client side, but this would pose some other challenges. {...} TODO: continue
-
+-->
 ### A better approach
 A better approach is as follows:
 ![Better implementation](https://robertoprevato.github.io/demos/kingtable/images/better-implementation.png)
