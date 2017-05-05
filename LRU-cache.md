@@ -2,19 +2,20 @@ The KingTable library implements a Least Recently Used (LRU) caching mechanism, 
 Following diagrams illustrate the concepts behind this design decision and how it is implemented.
 
 ## Abstract
-In modern web applications, HTML controls are commonly built depending on users' interaction and data is fetched as it becomes necessary to create specific HTML views. Following diagram illustrates an example of a common scenario, where specific HTML views are built depending on URL (could be "#/hash", browser history, query string, whatever) as a user navigates between an `items list view` and `item details view`, in an administrative interface.
+In modern web applications, HTML controls are commonly built depending on users' interaction and data is fetched as it becomes necessary to create specific HTML views. Following diagram illustrates an example of a common scenario, where specific HTML views are built depending on URL (could be "#/hash", browser history, query string, whatever) as a user navigates between an `items list view` and `item details view`, in an administrative interface. Displaying specific views depending on URL is a best practice, as it allows users to restore context upon page refresh, or using bookmarks, or sharing links, or using the browser back and forth buttons. For example, displaying item details depending on `click` event instead of page URL would degrade application usability, as it wouldn't support all above mentioned features.
 
 ### Simple approach
+A simple approach is as follows:
 ![Simple implementation](https://robertoprevato.github.io/demos/kingtable/images/simple-implementation.png)
 
 1. User navigates to a products list page
 2. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
-3. User clicks on a link to an item's details view
+3. User clicks on a link to an item's details view. 
 4. An item details view must be rendered, so the client performs AJAX request to fetch item details; when response comes, it displays the details view
 5. User navigates back to items' list page;
 6. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
 
-When users navigate frequently between documents lists (table) and item details, HTML controls may be rebuilt frequently, making this implementation quite inefficient.
+When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, making this implementation quite inefficient. If data is not supposed to change every few seconds, why client should download data to build the interface every few seconds?
 
 ### A better approach
 A better approach is as follows:
