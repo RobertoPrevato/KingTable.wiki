@@ -18,6 +18,7 @@ A direct approach is as follows:
 When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, making this implementation slightly inefficient. If data is not supposed to change every few seconds, why client should download data to build the interface every few seconds?
 
 > Ehi, can't I just use HTTP GET and `cache-control` header!?
+
 One could use HTTP GET and `cache-control` header to cache contents on the client side, but this would pose some other challenges that are not of easy resolution. {...} TODO: continue
 
 ### A better approach
