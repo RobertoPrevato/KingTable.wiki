@@ -1,5 +1,5 @@
 The KingTable library implements a Least Recently Used (LRU) caching mechanism, to reduce the amount of AJAX requests and improve users' experience.
-Following diagrams illustrate the concepts behind this caching mechanism and how it is implemented.
+Following diagrams illustrate the concepts behind this design decision and how it is implemented.
 
 ## Abstract
 In modern web applications, HTML controls are commonly built depending on users' interaction and data is fetched as it becomes necessary to create specific HTML views. Following diagram illustrates an example of this scenario, where specific HTML views are built depending on URL (could be "#/hash", browser history, query string, whatever) and a user navigates between items list view and item details view, in an administrative interface.
