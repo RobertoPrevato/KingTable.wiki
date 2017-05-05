@@ -4,8 +4,6 @@ Following diagrams illustrate the concepts behind this design decision and how i
 ## Abstract
 In modern web applications, HTML controls are commonly built depending on users' interaction and data is fetched as it becomes necessary to create specific HTML views. Following diagram illustrates an example of a common scenario, where specific HTML views are built depending on URL (could be "#/hash", browser history, query string, whatever) as a user navigates between an `items list view` and `item details view`, in an administrative interface. Displaying specific views depending on URL is a best practice, as it allows users to restore context upon page refresh, using bookmarks, sharing links or using the browser back and forth buttons. For example, displaying item details depending on `click` event instead of page URL would degrade application usability, as it wouldn't support to restore context on page load.
 
-### Direct approach
-A direct approach is as follows:
 ![Direct implementation](https://robertoprevato.github.io/demos/kingtable/images/simple-implementation.png)
 
 1. User navigates to a products list page
@@ -19,7 +17,7 @@ When users navigate frequently between documents lists (table view) and item det
 
 > Ehi, can't I just use HTTP GET and `cache-control` header!?
 
-One could use HTTP GET and `cache-control` header to cache contents on the client side, but this would pose some other challenges that are not of easy resolution. {...} TODO: continue
+One could use HTTP GET and `cache-control` header to cache contents on the client side, but this would pose some other challenges. {...} TODO: continue
 
 ### A better approach
 A better approach is as follows:
