@@ -25,10 +25,10 @@ A better approach is as follows:
 2. A table must be rendered, so the client:
 3. first checks if is there recent data with same 
 filters available? If so, it uses it directly, otherwise it performs AJAX request to fetch items list; when response comes, it caches the response and displays the table of items
-3. User clicks on a link to an item's details view
-4. An item details view must be rendered, so the client performs AJAX request to fetch item details; when response comes, it displays the details view
-5. User navigates back to items' list page;
-6. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
+4. User clicks on a link to an item's details view
+5. An item details view must be rendered, so the client performs AJAX request to fetch item details; when response comes, it displays the details view
+6. User navigates back to items' list page;
+7. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
 
 Of course the same applies to item details view, but here for the sake of simplicity, the caching logic is displayed only for the table control.
 
