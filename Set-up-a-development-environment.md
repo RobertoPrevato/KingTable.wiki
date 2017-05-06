@@ -11,3 +11,14 @@ Run unit tests continuously by issuing the command:
 ```bash
 gulp watch-unit
 ```
+
+Run the provided Flask server (it will serve static files from `httpdocs` folder).
+
+Where 'env' is the name of Python virtual environment:
+```bash
+# Unix:
+env/bin/python server.py
+
+# Windows
+env\Scripts\python server.py
+```
