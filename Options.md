@@ -91,7 +91,8 @@ Allows to specify extra fetch data that should be added to filters collected by 
 ### dateFilterFormatter
 Function used to format dates in filters, before they are used by the promise returned by `getFetchPromise` function. By default, `getFetchPromise` generates an AJAX request to a configured `url`; this function can be therefore used to create string representation of dates as desired. For GET requests, filters are placed in the query string; while for POST requests they are serialized in JSON. The function is called with two parameters: filter property name and value, to support different formats by filter property.
 * type: function
-* default: dates are all serialized to ISO 8601 formatted strings (e.g. 2017-06-29T16:52:48.000Z)
+* default: dates are all serialized to ISO 8601 formatted strings 
+(e.g. 2017-06-29T16:52:48.000Z)
 
 ### numberFilterFormatter
 Function used to format numbers in filters, before they are used by the promise returned by `getFetchPromise` function. By default, `getFetchPromise` generates an AJAX request to a configured `url`; this function can be therefore used to create string representation of dates as desired. For GET requests, filters are placed in the query string; while for POST requests they are serialized in JSON. The function is called with two parameters: filter property name and value, to support different formats by filter property.
