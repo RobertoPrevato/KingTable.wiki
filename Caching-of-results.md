@@ -1,6 +1,6 @@
 The KingTable library implements two strategies to enable caching of table results:
 * it defaults to HTTP GET method when fetching results from Server Side and implements code to generate alphabetically sorted [Query Strings](https://en.wikipedia.org/wiki/Query_string) of filters parameters (for example `?page=4&size=30&sortBy=name&timestamp=2017-05-07T00%3A50%3A06.001Z`)
-* a Least Recently Used (LRU) caching mechanism, to reduce the amount of AJAX requests even when HTTP POST is used instead of HTTP GET, and even when the server is not using `Cache-Control` header
+* a Least Recently Used (LRU) caching mechanism, to reduce the amount of AJAX requests even when HTTP POST is used and even when the server is not using `Cache-Control` header
 
 Following diagrams and documentation describe the concepts behind this design decision.
 
