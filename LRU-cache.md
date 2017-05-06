@@ -13,12 +13,8 @@ In modern web applications, HTML controls are commonly built depending on users'
 5. User navigates back to items' list page;
 6. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
 
-When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, making this implementation slightly inefficient. If data is not supposed to change every few seconds, why client should download data to build the interface every few seconds?
-<!--
-> Ehi, can't I just use HTTP GET and `cache-control` header!?
+When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, making this implementation inefficient. If data is not supposed to change every few seconds, why client should download data to build the interface every few seconds?
 
-One could use HTTP GET and `cache-control` header to cache contents on the client side, but this would pose some other challenges. {...} TODO: continue
--->
 ### A better approach
 A better approach is as follows:
 ![Better implementation](https://robertoprevato.github.io/demos/kingtable/images/better-implementation.png)
@@ -33,7 +29,12 @@ filters available? If so, it uses it directly, otherwise it performs AJAX reques
 7. User navigates back to items' list page;
 8. A table must be rendered, so the client performs AJAX request to fetch items list; when response comes, it displays the table of items
 
-Of course, the same principle can be applied to item details view, but here for the sake of simplicity, the caching logic is displayed only for the table control. The KingTable library takes care of the tables, only.
+The same principle can be applied to item details view, but here for the sake of simplicity, the caching logic is displayed only for the table control.
+
+### The standard way to do it
+The standard way to deal with this problem is using HTTP GET (the client does AJAX requests using GET method, the server handles them), and having the server returning responses with [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) header and proper configuration.
+
+(work in progress...)
 
 ### Closer look to caching
 HTML5 Web Storage API (`localStorage` and `sessionStorage`) are a good fit to implement caching on the client side, allowing to implement even complex expiration policies.
