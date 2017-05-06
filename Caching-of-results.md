@@ -1,5 +1,8 @@
-The KingTable library implements a Least Recently Used (LRU) caching mechanism, to reduce the amount of AJAX requests and improve users' experience.
-Following diagrams illustrate the concepts behind this design decision and how it is implemented.
+The KingTable library implements two strategies to enable caching of table results:
+* it defaults to HTTP GET method when fetching results from Server Side and implements code to generate alphabetically sorted [Query Strings](https://en.wikipedia.org/wiki/Query_string) of filters parameters (for example `?page=4&size=30&sortBy=name&timestamp=2017-05-07T00%3A50%3A06.001Z`)
+* a Least Recently Used (LRU) caching mechanism, to reduce the amount of AJAX requests even when HTTP POST is used instead of HTTP GET, and even when the server is not using `Cache-Control` header
+
+Following diagrams and documentation describe the concepts behind this design decision.
 
 ## Abstract
 In modern web applications, HTML controls are commonly built depending on users' interaction and data is fetched as it becomes necessary to create specific HTML views. Following diagram illustrates an example of a common scenario, where specific HTML views are built depending on URL (could be "#/hash", browser history, query string, whatever) as a user navigates between an `items list view` and `item details view`, in an administrative interface. Displaying specific views depending on URL is a best practice, as it allows users to restore context upon page refresh, using bookmarks, sharing links or using the browser back and forth buttons. For example, displaying item details depending on `click` event instead of page URL would degrade application usability, as it wouldn't support to restore context on page load.
@@ -31,6 +34,8 @@ filters available? If so, it uses it directly, otherwise it performs AJAX reques
 
 The same principle can be applied to item details view, but here for the sake of simplicity, the caching logic is displayed only for the table control.
 
+![Table detail](https://robertoprevato.github.io/demos/kingtable/images/table-cache-detail.png)
+
 ### The standard way to do it
 The standard way to deal with this problem is using HTTP GET (the client does AJAX requests using GET method, the server handles them), and having the server returning responses with [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) header and proper configuration.
 
@@ -38,7 +43,7 @@ The standard way to deal with this problem is using HTTP GET (the client does AJ
 
 ### Closer look to caching
 HTML5 Web Storage API (`localStorage` and `sessionStorage`) are a good fit to implement caching on the client side, allowing to implement even complex expiration policies.
-![Table detail](https://robertoprevato.github.io/demos/kingtable/images/table-cache-detail.png)
+
 
 ---
 ![LRU Caching](https://robertoprevato.github.io/demos/kingtable/images/lru-caching-01.png)
