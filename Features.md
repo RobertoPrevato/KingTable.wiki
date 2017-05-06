@@ -3,6 +3,7 @@ Following is a list of features offered by KingTable library.
 * Automatic generation of tables, analyzing the shape of input objects
 * Pagination, for both client side pagination and server side pagination
 * Collection of parameters to perform AJAX requests and handling of AJAX responses
+* Automatic handling of HTTP GET or HTTP POST requests (highly configurable)
 * Caching of filters in storage object for each page, by URL
 * Last user's filters are restored upon page refresh or when navigating back to the page
 * Caching of results (LRU caching mechanism), to avoid AJAX requests when possible, by filters and by URL
