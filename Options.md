@@ -94,7 +94,7 @@ Function used to format dates in filters, before they are used by the promise re
 * default: dates are all serialized to ISO 8601 formatted strings
 
 ### sortByFormatter
-Allows to define a function used to format sort by criteria as desired. The function is called with an array of arrays, like:
+Function used to format sort by criteria as desired, before they are sent for AJAX requests. The function is called with an array of arrays, like:
 
 ```js
   // sort by "name"
@@ -115,7 +115,7 @@ Allows to define a function used to format sort by criteria as desired. The func
   ]
 ```
 * type: function
-* default: sort by is converted to human readable value (`prop_a, prop_b desc, prop_c, ...`)
+* default: sort by is converted to SQL like value (e.g. `name, birthdate desc, ...`)
 
 ### numberFilterFormatter
 Function used to format numbers in filters, before they are used by the promise returned by `getFetchPromise` function. By default, `getFetchPromise` generates an AJAX request to a configured `url`; this function can be therefore used to create string representation of dates as desired. For GET requests, filters are placed in the query string; while for POST requests they are serialized in JSON. The function is called with two parameters: filter property name and value, to support different formats by filter property.
