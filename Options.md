@@ -79,7 +79,7 @@ Allows to specify a table caption. Displaying the table caption is responsibilit
 * default: null
 
 ### httpMethod
-Allows to specify HTTP method to be used when fetching list data (collections of items): GET or POST method. HTTP GET method is used by default and filters are sent using query string, since this enables support for HTTP Caching using `Content-Cache` header on the server side. If POST method is used instead, filters are sent as JSON serialized object (`Content-Type application/json`), in this case the `LRU` caching mechanism included in KingTable library is particularly valuable, since it allows to reduce AJAX requests. For more information on this topic, refer to [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
+Allows to specify HTTP method to be used when fetching list data (collections of items): GET or POST method. HTTP GET method is used by default and filters are sent using query string, since this enables support for HTTP Caching using `Content-Cache` header on the server side. If POST method is used instead, filters are sent as JSON serialized object (`Content-Type application/json`), in this case the `LRU` caching mechanism included in KingTable library is particularly valuable, since it allows to reduce AJAX requests. For more information on this topic, refer to [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/Caching-of-results).
 * type: string `[GET | POST]`
 * default: "GET"
 
@@ -332,12 +332,12 @@ Whether to cache the result of the `getTableData` function in the storage return
 * default: true
 
 ### lruCacheSize
-The size of LRU caching mechanism used to store page data, in other words how many sets of items per key can be stored. For further information, see the [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
+The size of LRU caching mechanism used to store page data, in other words how many sets of items per key can be stored. For further information, see the [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/Caching-of-results).
 * type: number
 * default: 10
 
 ### lruCacheMaxAge
-LRU cache max age in milliseconds - default 15 minutes (60*1e3*15 ms). Set to a value <= 0 to disable expiration. For further information, see the [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
+LRU cache max age in milliseconds - default 15 minutes (60*1e3*15 ms). Set to a value <= 0 to disable expiration. For further information, see the [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/Caching-of-results).
 * type: number
 * default: 10
 
