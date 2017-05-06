@@ -78,6 +78,11 @@ Allows to specify a table caption. Displaying the table caption is responsibilit
 * type: string
 * default: null
 
+### fetchData
+Allows to specify extra fetch data that should be added to filters collected by table. If it is a function, extra fetch data is obtained from calling this function in the context of KingTable instance.
+* type: object or function
+* default: undefined
+
 ### emptyValue
 The string representation of `null` and `undefined` values.
 * type: string
