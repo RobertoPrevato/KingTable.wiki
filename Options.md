@@ -79,7 +79,7 @@ Allows to specify a table caption. Displaying the table caption is responsibilit
 * default: null
 
 ### httpMethod
-Allows to specify HTTP method to be used when fetching list data (collections of items). Only GET and POST methods are supported. By default, GET method is used to allow HTTP Caching using `Content-Cache` header; in this case filters are included as query string. If POST method is used instead, filters are sent as JSON serialized object (`Content-Type application/json`), in this case the `LRU` caching mechanism included in KingTable library is a valuable tool to reduce AJAX requests. For more information on this topic, refer to [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
+Allows to specify HTTP method to be used when fetching list data (collections of items): GET or POST method. HTTP GET method is used by default and filters are sent using query string, since this enables support for HTTP Caching using `Content-Cache` header on the server side. If POST method is used instead, filters are sent as JSON serialized object (`Content-Type application/json`), in this case the `LRU` caching mechanism included in KingTable library is particularly valuable, since it allows to reduce AJAX requests. For more information on this topic, refer to [dedicated wiki page](https://github.com/RobertoPrevato/KingTable/wiki/LRU-cache).
 * type: string `[GET | POST]`
 * default: "GET"
 
