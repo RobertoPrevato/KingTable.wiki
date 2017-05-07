@@ -94,9 +94,11 @@ But it requires logic to:
 * define what means recent (checking timestamps and configuration)
 * wrap methods that fetch data, to use cached data when possible
 
+***
+
 ### Icons credits
 Icons in above diagrams have been downloaded from [http://www.flaticon.com/](http://www.flaticon.com/).
-----------------------
+
 | Icon        | Author           |
 |-------------|------------------|
 | server      | http://www.freepik.com |
