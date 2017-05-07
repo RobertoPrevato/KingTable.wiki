@@ -31,20 +31,19 @@ Two more elements come into play:
 * definition of `same`: how to tell if a resource is the _same as before_?
 
 ## The standard way to do it
-The standard way to deal with this problem is using HTTP GET (the client does AJAX requests using GET method, the server handles them), and having the server returning responses with [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) information and proper configuration.
+The standard way to deal with this problem is using HTTP GET and having the server returning responses with [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) header and proper configuration.
 
-The definition of `recent` comes from the server side, in form of `Cache-Control` response header: the server tells the client how long the response data should be used.
+The definition of `recent` comes from the `Cache-Control` response header: the server tells how long the response data should be used.
 An example of "Cache-Control" header that describes a content that should be used at most 15 minutes (900 seconds) looks like this:
 ```js
  "Cache-Control": "max-age: 900"
 ```
 
-It's like when you buy yoghurt: it has an expiration date printed on its package, the producer is giving clients a recommended deadline. It's then up to consumer to take action and use this information. You may ignore the expiration date and eat the yoghurt after it, or buy another yoghurt before the first expires.
-The only difference is that when we navigate the web we have an intermediary (client, the browser) that takes care of expiration times for us; so to be more precise is like if we asked someone else to buy yoghurt and administer the fridge for us.
+It's like when one buys yoghurt: it has an expiration date printed on its package, the producer is giving clients a recommended deadline. It's then up to consumer to take action and use this information. One may ignore the expiration date and eat the yoghurt after it, or buy another yoghurt before the first expires.
 
 The definition of `same` is taken from URL: if the URL is exactly the same as one used before, then it's supposed to refer to the same resource. This is true only for resources that can be cached, because a method at the same URL may very well return ever changing responses, for example `/api/current-time`.
 
-Browsers are implemented to handle this response header transparently, so programmers only need to use HTTP GET and use `Cache-Control` headers, to obtain caching quite easily: no change is required on code that creates AJAX requests, as browser handles them.
+Browsers are implemented to handle this response header transparently, so programmers only need to use HTTP GET and use `Cache-Control` headers, to obtain caching quite easily: no change is required on code that creates AJAX requests, as browser handles them transparently.
 
 [![HTTP GET and Cache-Control](http://i3.ytimg.com/vi/quRT5_IzP-0/maxresdefault.jpg)](https://youtu.be/quRT5_IzP-0)
 <!--
