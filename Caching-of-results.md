@@ -97,10 +97,10 @@ But it requires logic to:
 ***
 
 ### Icons credits
-Icons in above diagrams have been downloaded from [http://www.flaticon.com/](http://www.flaticon.com/).
+[http://www.flaticon.com/](http://www.flaticon.com/).
 
 | Icon        | Author           |
 |-------------|------------------|
-| server      | http://www.freepik.com |
-| girl        | http://www.freepik.com |
-| clock       | http://www.flaticon.com/authors/prosymbols |
+| server      | popcorn art - http://www.flaticon.com/authors/popcorns-arts |
+| girl        | Freepik - http://www.freepik.com |
+| clock       | Prosymbols - http://www.flaticon.com/authors/prosymbols |
