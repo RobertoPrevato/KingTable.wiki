@@ -19,7 +19,7 @@ A working implementation may look like this:
 5. User navigates back to items' list page;
 6. The client does a web request to fetch items list; when response comes, it displays the table of items
 
-When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, causing data to be fetched more often than necessary. If data is not supposed to change every few seconds, why a client should download data to build the interface every few seconds?
+When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, causing data to be fetched more often than necessary; that is, more often than it's likely to change. If data is not supposed to change every few seconds, why a client should download data to build the interface every few seconds?
 
 ### A better approach
 A better approach consists of making the client cache the response of certain requests and check whether it has cached data with the same filters, before actually contacting the server for following, equivalent requests.
@@ -31,7 +31,7 @@ Two more elements come into play:
 * definition of `same`: how to tell if a resource is the _same as before_?
 
 ## The standard way to do it
-The standard way to deal with this problem is using HTTP GET and having the server returning responses with [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) header and proper configuration.
+The standard way to deal with this problem is using HTTP GET and making the server return responses with [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) header and proper configuration.
 
 The definition of `recent` comes from the `Cache-Control` response header: the server tells how long the response data should be used.
 An example of "Cache-Control" header that describes a content that should be used at most 15 minutes (900 seconds) looks like this:
@@ -39,11 +39,11 @@ An example of "Cache-Control" header that describes a content that should be use
  "Cache-Control": "max-age: 900"
 ```
 
-It's like when one buys yoghurt: it has an expiration date printed on its package, the producer is giving clients a recommended deadline. It's then up to consumer to take action and use this information. One may ignore the expiration date and eat the yoghurt after it, or buy another yoghurt before the first expires.
+It's like when one buys yoghurt: it has an expiration date printed on its package, the producer is giving clients a recommended deadline. It's then up to the consumer to take action and use this information. One may ignore the expiration date and eat the yoghurt after it, or buy another yoghurt before the first expires.
 
 The definition of `same` is taken from URL: if the URL is exactly the same as one used before, then it's supposed to refer to the same resource. This is true only for resources that can be cached, because a method at the same URL may very well return ever changing responses, for example `/api/current-time`.
 
-Browsers are implemented to handle this response header transparently, so programmers only need to use HTTP GET and use `Cache-Control` headers, to obtain caching quite easily: no change is required on code that creates AJAX requests, as browser handles them transparently.
+Browsers are implemented to handle this response header transparently, so programmers only need to use HTTP GET and use `Cache-Control` headers, to obtain caching quite easily: no change is required on code that creates AJAX requests.
 
 [![HTTP GET and Cache-Control](http://i3.ytimg.com/vi/quRT5_IzP-0/maxresdefault.jpg)](https://youtu.be/quRT5_IzP-0)
 <!--
@@ -55,11 +55,11 @@ This only works (and actually makes sense, in practice) using HTTP GET method an
 Sometimes using HTTP GET is not an option.
 
 * using GET for sensitive data is considered a bad idea, for good reasons (server logs, browsers history, possibility of leaking in URL Referrer)
-* when passing filters inside URL, whether parameters should be considered _sensitive information_ is controversial and subject to interpretation: for example, in banking systems even a transaction ID is considered to be sensitive and search string may be very well considered sensitive information in many circumstances (users may be searching for words that should be kept private and not appear in HTTP logs on the server or in browsers logs)
+* when passing filters inside URL, whether parameters should be considered _sensitive information_ is sometimes controversial and subject to interpretation: for example, in banking systems even a transaction ID is considered to be sensitive and search string may be very well considered sensitive information in many circumstances (users may be searching for words that should not appear in HTTP logs on the server or in browsers logs)
 
-However, since the objectives are:
-1. to display a list of items (read only operation on the server side)
-2. to transmit filters criteria through HTTP POST, to secure them
+However, when the objectives are:
+1. to do a read only operation on the server side
+2. to transmit filters criteria through HTTP POST, to secure them (in request body, outside of QS)
 3. to cache results for a limited span of time, to reduce the number of AJAX requests
 
 HTML5 Web Storage API (`localStorage` and `sessionStorage`) can be used to implement custom caching logic on the client side.
@@ -80,6 +80,6 @@ This approach requires to:
 
 | Icon        | Author           |
 |-------------|------------------|
-| server      | popcorn art - http://www.flaticon.com/authors/popcorns-arts |
-| girl        | Freepik - http://www.freepik.com |
 | clock       | Prosymbols - http://www.flaticon.com/authors/prosymbols |
+| girl        | Freepik - http://www.freepik.com |
+| server      | popcorn art - http://www.flaticon.com/authors/popcorns-arts |
