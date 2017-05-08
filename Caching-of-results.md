@@ -22,7 +22,7 @@ A working implementation may look like this:
 When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, causing data to be fetched more often than necessary; that is, more often than it's likely to change. If data is not supposed to change every few seconds, why a client should download data to build the interface every few seconds?
 
 ### A better approach
-A better approach consists of caching the response of certain requests on the client and use cached data for following requests having equivalent parameters; thus reducing the number of web requests reaching the server.
+A better approach consists of caching the response of requests, when possible, and use cached data for following requests having equivalent parameters; thus reducing the number of web requests reaching the server.
 
 [![Table detail](https://robertoprevato.github.io/demos/kingtable/images/table-cache-detail.png)](https://robertoprevato.github.io/demos/kingtable/images/table-cache-detail.png)
 
@@ -46,10 +46,8 @@ The definition of `same` is taken from URL: if the URL is exactly the same as on
 Browsers are implemented to handle this response header transparently, so programmers only need to use HTTP GET and use `Cache-Control` headers, to obtain caching quite easily: no change is required on code that creates AJAX requests.
 
 [![HTTP GET and Cache-Control](http://i3.ytimg.com/vi/quRT5_IzP-0/maxresdefault.jpg)](https://youtu.be/quRT5_IzP-0)
-<!--
-> Note: Together with `Cache-Control`, it's possible to use other headers to control cache. For example the `ETag` header, which allows to specify a "key" that describes the state of an object. If server returns an `ETag` together with a `Cache-Control` header, the client will send back this `ETag` to the server, once cached object reaches its expiration. Server side logic can then use this `ETag` to determine if the object existing on the client is still actual (unchanged) and if so, return HTTP Status 304 (Unchanged) to client - saving bandwidth and eventually other resources, if the response object requires computation power.
--->
-This only works (and actually makes sense, in practice) using HTTP GET method and transmitting all filters criteria inside the URL. The usual way to do so is using a query string.
+
+This only works (and actually makes sense, in practice) using [HTTP GET¹](#note-1) method and transmitting all filters criteria inside the URL. The usual way to do so is using a query string.
 
 If using HTTP GET is possible, this is the recommended way to cache results on the client side and improve user experience.
 
@@ -57,29 +55,47 @@ If using HTTP GET is possible, this is the recommended way to cache results on t
 Sometimes using HTTP GET is not an option.
 
 * using GET for sensitive data is considered a bad idea, for good reasons (server logs, browsers history, possibility of leaking in URL Referrer)
-* when passing filters inside URL, whether parameters should be considered _sensitive information_ is sometimes controversial and subject to interpretation: for example, in banking systems even a transaction ID may be considered to be sensitive and search string may be very well considered sensitive information in many circumstances (users may be searching for words that should not appear in HTTP logs on the server or in browsers history)
+* when passing filters inside URL, whether parameters should be considered _sensitive information_ is sometimes controversial and subject to interpretation: for example, in banking systems even a transaction ID may be considered sensitive and search string may be very well considered confidential information in some circumstances (users may be searching for words that should not appear in HTTP logs on the server or in browsers history)
 
 However, when the objectives are:
 1. to do a read only operation on the server side
 2. to transmit filters criteria through HTTP POST, to secure them in request body
 3. to cache results for a limited span of time, to save resources and improve users' experience
 
-Nothing forbids to create alternative solutions, which essentially need to:
-* define when a request may reuse the response of a previous request (when two requests refer to the _same_ thing?)
-* define the meaning of 'recent' (expiration policy)
+nothing forbids to create alternative solutions that define when a request may reuse the response of a previous request and the meaning of 'recent' (expiration policy).
 
 ### LRU Caching mechanism in KingTable library
-(WIP)
+As mentioned previously, a client side caching mechanism has been implemented for the KingTable library, using storages from HTML5 Web Storage API [(`localStorage` and `sessionStorage`)²](#note-2). Before generating AJAX requests with a given set of parameters, cache is scanned for response data that was obtained with equivalent parameters. If no data is found, an AJAX request is generated; and its response data is cached for following requests. Cached objects include not only the response data, but also expiration time (so they can be discarded and removed if they're old) and request input parameters. For every given request the last _n_ most recent responses are cached (Least Recently Used resources), to cap cache size and to make caching useful.
 
-HTML5 Web Storage API (`localStorage` and `sessionStorage`) can be used to implement custom caching logic on the client side.
+Caching mechanism is configurable, so users of the library can disable it, specify max age of cached items, maximum number of cached items (LRU size), and even the storage object to cache items. `sessionStorage` is used by default, so cache is automatically removed when the [browser is closed³](#note-3). A custom implementation of storage can be otherwise used to cache items in page memory, only as long as page stays open: [memstore.js](https://github.com/RobertoPrevato/KingTable/blob/master/source/code/scripts/data/memstore.js), which _quacks_ like sessionStorage and localStorage.
 
-* wrap methods that fetch data, to use cached data when possible (instead of generating AJAX requests)
-* logic to store the last _n_ responses by key (Least Recently Used resources), to avoid reaching the limits of Web Storage API
+## And that's all!
+Easy caching that works in any circumstance and can be configured as needed!
+
+***
+Notes
+<div style="font-size:12px">
+ <a name="note-1">1.</a> The HTTP1.1 (in the past) and HTTP/2 specifications, say that HTTP POST requests containing a `Cache-Control` <em>may</em> be cached. HTTP/2 specification actually says that HTTP POST responses can be cached when a `Content-Location` header is specified as well, but only for following GET requests. In practice, this is not how browsers work. Tests using latest Chrome, Firefox and Opera reveals how cache is **not** used when using HTTP POST, even if a `Cache-Control` header is sent from server to client, and even with `Content-Location`.
+
+ <a name="note-2">2.</a> To be more precise, the principle of duck typing has been applied, so any object implementing the interface of storage objects works (<em>getItem, setItem, removeItem, clear</em>). Alex Martelli (2000): <em>"don't check whether it IS-a duck: check whether it QUACKS-like-a duck, WALKS-like-a duck, etc, etc, depending on exactly what subset of duck-like behaviour you need to play your language-games with."</em>.
+
+ <a name="note-3">3.</a> Web Storage API is safe from attacks coming from other websites, as every cache is only readable from the same web domain, however the sessionStorage should be cleared automatically upon user's log out (the user could leave the browser open after logging out, potentially exposing cache data to other users using the same browser!)</em>.
+</div>
 
 ***
 
-### Icons credits
-[http://www.flaticon.com/](http://www.flaticon.com/).
+Useful links
+
+[mnot’s blog - Caching POST (24/09/2012)](https://www.mnot.net/blog/2012/09/24/caching_POST)
+
+[ebay tech blog - Caching HTTP POST Requests and Responses (08/20/2012)](http://www.ebaytechblog.com/2012/08/20/caching-http-post-requests-and-responses/)
+
+[Wikipedia - Duck typing](https://en.wikipedia.org/wiki/Duck_typing)
+
+***
+
+Icons credits
+[http://www.flaticon.com/](http://www.flaticon.com).
 
 | Icon        | Author           |
 |-------------|------------------|
