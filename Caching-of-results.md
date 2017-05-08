@@ -61,19 +61,20 @@ Sometimes using HTTP GET is not an option.
 
 However, when the objectives are:
 1. to do a read only operation on the server side
-2. to transmit filters criteria through HTTP POST, to secure them in request body, outside of QS
-3. to cache results for a limited span of time, to reduce the number of AJAX requests
+2. to transmit filters criteria through HTTP POST, to secure them in request body
+3. to cache results for a limited span of time, to save resources and improve users' experience
 
-HTML5 Web Storage API (`localStorage` and `sessionStorage`) can be used to implement custom caching logic on the client side.
-
-This approach requires to:
-* define when a request may reuse the response of a previous request
+Nothing forbids to create alternative solutions, which essentially need to:
+* define when a request may reuse the response of a previous request (when two requests refer to the _same_ thing?)
 * define the meaning of 'recent' (expiration policy)
-* wrap methods that fetch data, to use cached data when possible (instead of generating AJAX requests)
-* logic to store the last _n_ responses by key (Least Recently Used resources), to avoid reaching the limits of Web Storage API
 
 ### LRU Caching mechanism in KingTable library
 (WIP)
+
+HTML5 Web Storage API (`localStorage` and `sessionStorage`) can be used to implement custom caching logic on the client side.
+
+* wrap methods that fetch data, to use cached data when possible (instead of generating AJAX requests)
+* logic to store the last _n_ responses by key (Least Recently Used resources), to avoid reaching the limits of Web Storage API
 
 ***
 
