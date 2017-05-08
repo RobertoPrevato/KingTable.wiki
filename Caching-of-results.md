@@ -22,7 +22,7 @@ A working implementation may look like this:
 When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, causing data to be fetched more often than necessary; that is, more often than it's likely to change. If data is not supposed to change every few seconds, why a client should download data to build the interface every few seconds?
 
 ### A better approach
-A better approach consists of making the client cache the response of certain requests and check whether it has cached data with the same filters, before actually contacting the server for following, equivalent requests.
+A better approach consists of caching the response of certain requests on the client and use cached data for following requests having equivalent parameters; thus reducing the number of web requests reaching the server.
 
 [![Table detail](https://robertoprevato.github.io/demos/kingtable/images/table-cache-detail.png)](https://robertoprevato.github.io/demos/kingtable/images/table-cache-detail.png)
 
