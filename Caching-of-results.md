@@ -51,24 +51,26 @@ Browsers are implemented to handle this response header transparently, so progra
 -->
 This only works (and actually makes sense, in practice) using HTTP GET method and transmitting all filters criteria inside the URL. The usual way to do so is using a query string.
 
+If using HTTP GET is an option, this is the recommended way to go, to cache results on the client side and improve user experience.
+
 ### What if HTTP GET cannot be used?
 Sometimes using HTTP GET is not an option.
 
 * using GET for sensitive data is considered a bad idea, for good reasons (server logs, browsers history, possibility of leaking in URL Referrer)
-* when passing filters inside URL, whether parameters should be considered _sensitive information_ is sometimes controversial and subject to interpretation: for example, in banking systems even a transaction ID is considered to be sensitive and search string may be very well considered sensitive information in many circumstances (users may be searching for words that should not appear in HTTP logs on the server or in browsers logs)
+* when passing filters inside URL, whether parameters should be considered _sensitive information_ is sometimes controversial and subject to interpretation: for example, in banking systems even a transaction ID may be considered to be sensitive and search string may be very well considered sensitive information in many circumstances (users may be searching for words that should not appear in HTTP logs on the server or in browsers history)
 
 However, when the objectives are:
 1. to do a read only operation on the server side
-2. to transmit filters criteria through HTTP POST, to secure them (in request body, outside of QS)
+2. to transmit filters criteria through HTTP POST, to secure them in request body, outside of QS
 3. to cache results for a limited span of time, to reduce the number of AJAX requests
 
 HTML5 Web Storage API (`localStorage` and `sessionStorage`) can be used to implement custom caching logic on the client side.
 
 This approach requires to:
-* define when filters are the same as previous request (key definition)
+* define when a request may reuse the response of a previous request
 * define the meaning of 'recent' (expiration policy)
 * wrap methods that fetch data, to use cached data when possible (instead of generating AJAX requests)
-* logic to store the last _n_ responses by key (Least Recently Used resources), to avoid 
+* logic to store the last _n_ responses by key (Least Recently Used resources), to avoid reaching the limits of Web Storage API
 
 ### LRU Caching mechanism in KingTable library
 (WIP)
