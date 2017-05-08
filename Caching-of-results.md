@@ -75,12 +75,15 @@ Easy caching that works in any circumstance and can be configured as needed!
 ***
 Notes
 <div style="font-size:12px">
- <a name="note-1">1.</a> The HTTP1.1 (in the past) and HTTP/2 specifications, say that HTTP POST requests containing a `Cache-Control` <em>may</em> be cached. HTTP/2 specification actually says that HTTP POST responses can be cached when a `Content-Location` header is specified as well, but only for following GET requests. In practice, this is not how browsers work. Tests using latest Chrome, Firefox and Opera reveals how cache is **not** used when using HTTP POST, even if a `Cache-Control` header is sent from server to client, and even with `Content-Location`.
-
- 
+ <p>
+ <a name="note-1">1.</a> The HTTP1.1 (in the past) and HTTP/2 specifications, say that HTTP POST requests containing a `Cache-Control` <em>may</em> be cached. HTTP/2 specification actually says that HTTP POST responses can be cached when a `Content-Location` header is specified as well, but only for following GET requests. In practice, this is not how browsers are implemented. Tests using latest Chrome, Firefox and Opera reveals how cache is **not** used when using HTTP POST, even if a `Cache-Control` header is sent from server to client, and even with `Content-Location`, even when following requests to the same URL are done with GET.
+ </p>
+ <p>
  <a name="note-2">2.</a> To be more precise, the principle of duck typing has been applied, so any object implementing the interface of storage objects works (<em>getItem, setItem, removeItem, clear</em>). Alex Martelli (2000): <em>"don't check whether it IS-a duck: check whether it QUACKS-like-a duck, WALKS-like-a duck, etc, etc, depending on exactly what subset of duck-like behaviour you need to play your language-games with."</em>.
-
+ </p>
+ <p>
  <a name="note-3">3.</a> Web Storage API is safe from attacks coming from other websites, as every cache is only readable from the same web domain, however the sessionStorage should be cleared automatically upon user's log out (the user could leave the browser open after logging out, potentially exposing cache data to other users using the same browser!)</em>.
+ </p>
 </div>
 
 ***
