@@ -51,7 +51,7 @@ Browsers are implemented to handle this response header transparently, so progra
 -->
 This only works (and actually makes sense, in practice) using HTTP GET method and transmitting all filters criteria inside the URL. The usual way to do so is using a query string.
 
-If using HTTP GET is an option, this is the recommended way to go, to cache results on the client side and improve user experience.
+If using HTTP GET is possible, this is the recommended way to cache results on the client side and improve user experience.
 
 ### What if HTTP GET cannot be used?
 Sometimes using HTTP GET is not an option.
