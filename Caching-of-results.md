@@ -24,7 +24,7 @@ When users navigate frequently between pages such as items list and item details
 ### A better approach
 A better approach consists of caching the response of requests, when possible, and use cached data for following requests having equivalent parameters; thus reducing the number of web requests reaching the server.
 
-[![Table detail](https://robertoprevato.github.io/demos/kingtable/images/table-cache.png)](https://robertoprevato.github.io/demos/kingtable/images/table-cache-detail.png)
+[![Table detail](https://robertoprevato.github.io/demos/kingtable/images/table-cache.png)](https://robertoprevato.github.io/demos/kingtable/images/table-cache.png)
 
 Two more elements come into play:
 * definition of `recent`: how to tell if a resource is _recent_?
