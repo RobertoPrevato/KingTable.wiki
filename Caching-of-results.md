@@ -65,9 +65,21 @@ However, when the objectives are:
 nothing forbids to create alternative solutions that define when a request may reuse the response of a previous request and the meaning of 'recent' (expiration policy).
 
 ### LRU Caching mechanism in KingTable library
-As mentioned previously, a client side caching mechanism has been implemented for the KingTable library, using storages from HTML5 Web Storage API [(`localStorage` and `sessionStorage`)²](#note-2). Before generating AJAX requests with a given set of parameters, cache is scanned for response data that was obtained with equivalent parameters. If no data is found, an AJAX request is generated; and its response data is cached for following requests. Cached objects include not only the response data, but also expiration time (so they can be discarded and removed if they're old) and request input parameters. For every given request the last _n_ most recent responses are cached (Least Recently Used resources), to cap cache size and to make caching useful.
+As mentioned previously, a client side caching mechanism has been implemented for the KingTable library, using storages from HTML5 Web Storage API (`localStorage` and `sessionStorage`). Before generating AJAX requests with a given set of parameters, cache is scanned for response data that was obtained with equivalent parameters. If no data is found, an AJAX request is generated; and its response data is cached for following requests. Cached objects include not only the response data, but also expiration time (so they can be discarded and removed if they're old) and request input parameters. For every given request the last _n_ most recent responses are cached (Least Recently Used resources), to cap cache size and to make caching useful.
 
-Caching mechanism is configurable, so users of the library can disable it, specify max age of cached items, maximum number of cached items (LRU size), and even the storage object to cache items. `sessionStorage` is used by default, so cache is automatically removed when the [browser is closed³](#note-3). A custom implementation of storage can be otherwise used to cache items in page memory, only as long as page stays open: [memstore.js](https://github.com/RobertoPrevato/KingTable/blob/master/source/code/scripts/data/memstore.js), which _quacks_ like sessionStorage and localStorage.
+Caching mechanism is configurable, so users of the library can disable it, specify max age of cached items, maximum number of cached items (LRU size), and even the storage to cache items. `sessionStorage` is used by default, so cache is automatically removed when the [browser is closed²](#note-2). A custom implementation of storage can be otherwise used to cache items in page memory, only as long as page stays open: [memstore.js](https://github.com/RobertoPrevato/KingTable/blob/master/source/code/scripts/data/memstore.js).
+
+```js
+// To configure KingTable to use in-memory store globally:
+KingTable.prototype.getDataStore = function () { return KingTable.stores.memory; }
+
+// To configure a single instance of KingTable to use in-memory store:
+var instance = new KingTable({ ... }, {
+   getDataStore: function () {
+     return KingTable.stores.memory;
+   }
+});
+```
 
 ## And that's all!
 Easy caching that works in any circumstance and can be configured as needed!
@@ -79,10 +91,7 @@ Notes
  <a name="note-1">1.</a> The HTTP1.1 (in the past) and HTTP/2 specifications, say that HTTP POST requests containing a `Cache-Control` <em>may</em> be cached. HTTP/2 specification actually says that HTTP POST responses can be cached when a `Content-Location` header is specified as well, but only for following GET requests. In practice, this is not how browsers are implemented. Tests using latest Chrome, Firefox and Opera reveals how cache is **not** used when using HTTP POST, even if a `Cache-Control` header is sent from server to client, and even with `Content-Location`, even when following requests to the same URL are done with GET.
  </p>
  <p>
- <a name="note-2">2.</a> To be more precise, the principle of duck typing has been applied, so any object implementing the interface of storage objects works (<em>getItem, setItem, removeItem, clear</em>). Alex Martelli (2000): <em>"don't check whether it IS-a duck: check whether it QUACKS-like-a duck, WALKS-like-a duck, etc, etc, depending on exactly what subset of duck-like behaviour you need to play your language-games with."</em>.
- </p>
- <p>
- <a name="note-3">3.</a> Web Storage API is safe from attacks coming from other websites, as every cache is only readable from the same web domain, however the sessionStorage should be cleared automatically upon user's log out (the user could leave the browser open after logging out, potentially exposing cache data to other users using the same browser!)</em>.
+ <a name="note-2">2.</a> Web Storage API is safe from attacks coming from other websites, as every cache is only readable from the same web domain, however the sessionStorage should be cleared automatically upon user's log out (the user could leave the browser open after logging out, potentially exposing cache data to other users using the same browser)</em>.
  </p>
 </div>
 
