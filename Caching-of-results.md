@@ -2,7 +2,7 @@ The KingTable library implements two strategies to enable caching of table resul
 * it defaults to HTTP GET method when fetching results from server side and implements code to generate alphabetically sorted [query strings](https://en.wikipedia.org/wiki/Query_string) of filters parameters (for example `?page=4&size=30&sortBy=name&timestamp=2017-05-07T00%3A50%3A06.001Z`)
 * it implements a Least Recently Used (LRU) caching mechanism, to reduce the amount of AJAX requests even when HTTP POST is used and even when the server is not using `Cache-Control` header
 
-Following documentation describe the concepts behind this design decision.
+Following documentation describes the concepts behind this design decision.
 
 ## Introduction
 In modern web applications, data is commonly fetched when it becomes necessary to build HTML views. Following diagram illustrates an example where views are built depending on URL (can be "#/hash", browser history, query string, whatever) as users navigate between an `items list view` and `item details view`, in an administrative interface.
@@ -19,7 +19,7 @@ A working implementation may look like this:
 5. User navigates back to items' list page;
 6. The client does a web request to fetch items list; when response comes, it displays the table of items
 
-When users navigate frequently between documents lists (table view) and item details, HTML controls may be rebuilt frequently, causing data to be fetched more often than necessary; that is, more often than it's likely to change. If data is not supposed to change every few seconds, why a client should download data to build the interface every few seconds?
+When users navigate frequently between pages such as items list and item details, HTML controls may be rebuilt frequently, causing data to be fetched more often than necessary; that is, more often than it's likely to change. If data is not supposed to change every few seconds, why a client should download data to build the interface every few seconds?
 
 ### A better approach
 A better approach consists of caching the response of requests, when possible, and use cached data for following requests having equivalent parameters; thus reducing the number of web requests reaching the server.
@@ -49,7 +49,7 @@ Browsers are implemented to handle this response header transparently, so progra
 
 This only works (and actually makes sense, in practice) using [HTTP GET¹](#note-1) method and transmitting all filters criteria inside the URL. The usual way to do so is using a query string.
 
-If using HTTP GET is possible, this is the recommended way to cache results on the client side and improve user experience.
+If using HTTP GET with Cache-Control header is possible, this is the recommended way to cache results on the client side and improve user experience.
 
 ### What if HTTP GET cannot be used?
 Sometimes using HTTP GET is not an option.
@@ -62,10 +62,10 @@ However, when the objectives are:
 2. to transmit filters criteria through HTTP POST, to secure them in request body
 3. to cache results for a limited span of time, to save resources and improve users' experience
 
-nothing forbids to create alternative solutions that define when a request may reuse the response of a previous request and the meaning of 'recent' (expiration policy).
+nothing forbids to create alternative solutions that enable reusing the response of previous requests and defining expiration policies (the meaning of 'recent').
 
 ### LRU Caching mechanism in KingTable library
-As mentioned previously, a client side caching mechanism has been implemented for the KingTable library, using storages from HTML5 Web Storage API (`localStorage` and `sessionStorage`) or [compatible objects²](#note-2). Before generating AJAX requests with a given set of parameters, cache is scanned for response data that was obtained with equivalent parameters. If no data is found, an AJAX request is generated; and its response data is cached for following requests. Cached objects include not only the response data, but also expiration time (so they can be discarded and removed if they're old) and request input parameters. For every given request the last _n_ most recent responses are cached (Least Recently Used resources), to cap cache size and to make caching useful.
+As mentioned previously, a client side caching mechanism has been implemented for the KingTable library, using storages from HTML5 Web Storage API (`localStorage` and `sessionStorage`) or [compatible objects²](#note-2). Before generating AJAX requests with a given set of parameters, cache is examined for response data that was obtained with equivalent parameters. If no data is found, an AJAX request is generated; and its response data is cached for following requests. Cached objects include not only the response data, but also expiration time (so they can be discarded and removed if they're old) and request input parameters. For every given request the last _n_ most recent responses are cached (Least Recently Used resources), to cap cache size and to make caching useful.
 
 Caching mechanism is configurable, so users of the library can disable it, specify max age of cached items, maximum number of cached items (LRU size), and even the storage to cache items. `sessionStorage` is used by default, so cache is automatically removed when the [browser is closed³](#note-3). A custom implementation of storage can be otherwise used to cache items in page memory, only as long as page stays open and is not reloaded, which can be a good option in SPA.
 
