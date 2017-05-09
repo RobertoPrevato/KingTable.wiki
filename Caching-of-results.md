@@ -19,10 +19,10 @@ A working implementation may look like this:
 5. User navigates back to items' list page;
 6. The client does a web request to fetch items list; when response comes, it displays the table of items
 
-When users navigate frequently between pages such as items list and item details, HTML controls may be rebuilt frequently, causing data to be fetched more often than necessary; that is, more often than it's likely to change. If data is not supposed to change every few seconds, why a client should download data to build the interface every few seconds?
+When users navigate frequently between pages, HTML controls may be rebuilt frequently, causing data to be fetched more often than necessary; that is, more often than it's likely to change. If data is not supposed to change every few seconds, why a client should download data to build the interface every few seconds?
 
 ### A better approach
-A better approach consists of caching the response of requests, when possible, and use cached data for following requests having equivalent parameters; thus reducing the number of web requests reaching the server.
+A better approach consists of caching the response of requests, when possible, and use cached data for following requests having equivalent parameters; thus reducing the number of web requests.
 
 [![Table detail](https://robertoprevato.github.io/demos/kingtable/images/table-cache.png?v=2)](https://robertoprevato.github.io/demos/kingtable/images/table-cache.png)
 
