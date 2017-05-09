@@ -67,8 +67,9 @@ nothing forbids to create alternative solutions that define when a request may r
 ### LRU Caching mechanism in KingTable library
 As mentioned previously, a client side caching mechanism has been implemented for the KingTable library, using storages from HTML5 Web Storage API (`localStorage` and `sessionStorage`) or [compatible objects²](#note-2). Before generating AJAX requests with a given set of parameters, cache is scanned for response data that was obtained with equivalent parameters. If no data is found, an AJAX request is generated; and its response data is cached for following requests. Cached objects include not only the response data, but also expiration time (so they can be discarded and removed if they're old) and request input parameters. For every given request the last _n_ most recent responses are cached (Least Recently Used resources), to cap cache size and to make caching useful.
 
-Caching mechanism is configurable, so users of the library can disable it, specify max age of cached items, maximum number of cached items (LRU size), and even the storage to cache items. `sessionStorage` is used by default, so cache is automatically removed when the [browser is closed³](#note-3). A custom implementation of storage can be otherwise used to cache items in page memory, only as long as page stays open, which can be a good option in SPA.
+Caching mechanism is configurable, so users of the library can disable it, specify max age of cached items, maximum number of cached items (LRU size), and even the storage to cache items. `sessionStorage` is used by default, so cache is automatically removed when the [browser is closed³](#note-3). A custom implementation of storage can be otherwise used to cache items in page memory, only as long as page stays open and is not reloaded, which can be a good option in SPA.
 
+_Following code shows how to use in-memory custom storage included in KingTable library_
 ```js
 // To configure KingTable to use in-memory store globally:
 KingTable.prototype.getDataStore = function () { return KingTable.stores.memory; }
@@ -80,6 +81,7 @@ var instance = new KingTable({ ... }, {
    }
 });
 ```
+_[Source code of in-memory storage.](https://github.com/RobertoPrevato/KingTable/blob/master/source/code/scripts/data/memstore.js)_
 
 ## And that's all!
 Easy caching that works in any circumstance and can be configured as needed!
