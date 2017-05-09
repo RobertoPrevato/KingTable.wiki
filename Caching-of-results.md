@@ -57,6 +57,7 @@ Sometimes using HTTP GET is not an option.
 * using GET for sensitive data is considered a bad idea, for good reasons (server logs, browsers history, possibility of leaking in URL Referrer)
 * when passing filters inside URL, whether parameters should be considered _sensitive information_ is sometimes controversial and subject to interpretation: for example, in banking systems even a transaction ID may be considered sensitive and search string may be very well considered confidential information in some circumstances (users may be searching for words that should not appear in HTTP logs on the server or in browsers history)
 
+In these cases, the usual approach is to live happily with many AJAX requests, happening every single time a condition is met. 
 However, when the objectives are:
 1. to do a read only operation on the server side
 2. to transmit filters criteria through HTTP POST, to secure them in request body
