@@ -81,7 +81,6 @@ var instance = new KingTable({ ... }, {
    }
 });
 ```
-_[Source code of in-memory storage.](https://github.com/RobertoPrevato/KingTable/blob/master/source/code/scripts/data/memstore.js)_
 
 ## And that's all!
 Easy caching that works in any circumstance and can be configured as needed!
