@@ -22,7 +22,10 @@ Example of fallback:
 ```
 
 ## 2
-Missing implementation of i18n. This error code is currently **unused**, since KingTable contains inner logic for client side localization.
+Missing dependency. This error indicates a missing external dependency.
+
+**How to resolve:**
+Make sure that required dependencies to run the code that is causing the problem are loaded. For example: export to Excel plugin may complain about missing `js-xlsx` library.
 
 ## 3
 KingTable initialization error: `data` is not an array. The KingTable was initialized with a `data` option, but this is not an instance of Array.
