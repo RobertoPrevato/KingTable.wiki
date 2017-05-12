@@ -1,5 +1,6 @@
 ## Excel CS Export
-Plugin for **client side** export to Excel (xlsx) feature.
+`kingtable.xlsx.js`
+Plugin for **client side** export to Excel (xlsx) feature. It is sufficient to load the plugin: export menu will have automatically a new entry.
 
 ![Export to xlsx](https://robertoprevato.github.io/demos/kingtable/images/xlsx-export.gif)
 
@@ -25,3 +26,8 @@ KingTable.defaults.excelCellPadding = 0;
 KingTable.defaults.excelCellMinWidth = 0;
 KingTable.defaults.excelAllStrings = false;
 ```
+
+## Future improvements
+I am planning to make it possible, to export a bigger number of items, compared to currently displayed ones (currently it only supports exporting the items that are visible on page).
+
+I am also planning to create examples of server side export to Excel (maybe in C# or Python, maybe both).
