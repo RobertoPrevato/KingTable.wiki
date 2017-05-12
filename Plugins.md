@@ -48,6 +48,12 @@ KingTable.defaults.excelCellMinWidth = 0;
 KingTable.defaults.excelAllStrings = false;
 ```
 
+## Regional
+Extra regional key: 
+```js
+regional.en.exportFormats.xlsx // en: "Excel (.xlsx)"
+```
+
 ## Future improvements
 I am planning to make it possible, to export a bigger number of items, compared to currently displayed ones (currently it only supports exporting the items that are visible on page).
 
