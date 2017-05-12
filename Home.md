@@ -28,6 +28,9 @@
 
 * [Handling of fast growing collections](https://github.com/RobertoPrevato/KingTable/wiki/Growing-collections).
 
+## Plugins
+* [KingTable client side export to Excel (xlsx)](https://github.com/RobertoPrevato/KingTable/wiki/Plugins#excel-cs-export)
+
 ## Help
 * [Raised errors](https://github.com/RobertoPrevato/KingTable/wiki/Errors).
 
