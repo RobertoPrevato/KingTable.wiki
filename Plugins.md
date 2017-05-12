@@ -19,7 +19,28 @@ Example:
 ```
 
 ## Options
-TODO: description.
+Additional options in XLSX plugin.
+
+### excelWorkbookName
+Workbook name for exported .xlsx.
+* type: string
+* default: "data"
+
+### excelCellPadding
+Cell width padding.
+* type: number
+* default: 0
+
+### excelCellMinWidth
+Cell minimum width.
+* type: number
+* default: 0
+
+### excelAllStrings
+Cell minimum width.
+* type: boolean
+* default: false
+
 ```js
 KingTable.defaults.excelWorkbookName = "data";
 KingTable.defaults.excelCellPadding = 0;
