@@ -1,4 +1,4 @@
-## Excel CS Export
+# Excel CS Export
 `kingtable.xlsx.js`
 Plugin for **client side** export to Excel (xlsx) feature. It is sufficient to load the plugin: export menu will have automatically a new entry.
 
@@ -57,8 +57,3 @@ Extra regional key:
 ```js
 regional.en.exportFormats.xlsx // en: "Excel (.xlsx)"
 ```
-
-## Future improvements
-I am planning to make it possible, to export a bigger number of items, compared to currently displayed ones (currently it only supports exporting the items that are visible on page).
-
-I am also planning to create examples of server side export to Excel (maybe in C# or Python, maybe both).
