@@ -8,6 +8,7 @@
 
 * [About usability](https://github.com/RobertoPrevato/KingTable/wiki/About-usability).
 * [Common tasks](https://github.com/RobertoPrevato/KingTable/wiki/Common-tasks).
+* [Disposing of tables](https://github.com/RobertoPrevato/KingTable/wiki/Common-tasks#disposing-of-tables).
 * [Caching strategy for table results](https://github.com/RobertoPrevato/KingTable/wiki/Caching-of-results).
 * [Extensibility points](https://github.com/RobertoPrevato/KingTable/wiki/Extensibility-points).
 * How to [implement localization](https://github.com/RobertoPrevato/KingTable/wiki/Implementing-localization).
