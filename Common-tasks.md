@@ -43,6 +43,14 @@ When instantiating the KingTable; it is possible to define links to details view
     },
 ```
 
+## Disposing of table
+Each instance of table can be disposed, causing the disposing of dependent items and removing all event handlers and HTML set by KingTable library.
+
+```js
+  // example:
+  table.dispose();
+```
+
 ## Logic to decorate generated HTML elements for each item
 It's possible to define a function that decorates HTML elements generated for table items, using the *itemDecorator* property.
 
