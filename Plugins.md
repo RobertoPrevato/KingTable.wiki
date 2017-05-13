@@ -4,7 +4,7 @@ Plugin for **client side** export to Excel (xlsx) feature. It is sufficient to l
 
 ![Export to xlsx](https://robertoprevato.github.io/demos/kingtable/images/xlsx-export.gif)
 
-Dependencies:
+### Dependencies:
 * [https://github.com/SheetJS/js-xlsx js-xlsx](https://github.com/SheetJS/js-xlsx)
 
 ---
