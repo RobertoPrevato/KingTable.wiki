@@ -10,7 +10,7 @@ Dependencies:
 ---
 **Polyfill**: only for browsers that do not implement native `Blob` object
 * [https://github.com/eligrey/Blob.js/Blob.js](https://github.com/eligrey/Blob.js/)
-
+---
 
 Example:
 ```html
