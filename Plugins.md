@@ -11,8 +11,8 @@ Dependencies:
 Example:
 ```html
   <!-- Excel export -->
-  <script src="scripts/xlsx.core.min.js"></script>
-  <script src="scripts/blob.js"></script>
+  <script src="scripts/xlsx.core.min.js" async></script>
+  <script src="scripts/blob.js" async></script>
 
   <script src="scripts/kingtable.js"></script>
   <script src="scripts/kingtable.xlsx.js"></script>
