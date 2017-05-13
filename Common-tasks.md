@@ -43,7 +43,7 @@ When instantiating the KingTable; it is possible to define links to details view
     },
 ```
 
-## Disposing of table
+## Disposing of tables
 Each instance of table can be disposed, causing the disposing of dependent items and removing all event handlers and HTML set by KingTable library.
 
 ```js
