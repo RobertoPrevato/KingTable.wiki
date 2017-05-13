@@ -5,11 +5,11 @@ Plugin for **client side** export to Excel (xlsx) feature. It is sufficient to l
 ![Export to xlsx](https://robertoprevato.github.io/demos/kingtable/images/xlsx-export.gif)
 
 ### Dependencies:
-* [https://github.com/SheetJS/js-xlsx js-xlsx](https://github.com/SheetJS/js-xlsx)
+* [https://github.com/SheetJS/js-xlsx](https://github.com/SheetJS/js-xlsx)
 
 ---
 **Polyfill**: only for browsers that do not implement native `Blob` object
-* [https://github.com/eligrey/Blob.js/Blob.js](https://github.com/eligrey/Blob.js/)
+* [https://github.com/eligrey/Blob.js](https://github.com/eligrey/Blob.js/)
 ---
 
 Example:
