@@ -17,9 +17,9 @@ Following is a list of features offered by KingTable library.
 * Possibility to implement custom views for built-in rich HTML builder
 * Logic for sorting, both by single property or by multiple properties
 * Support for custom event handlers, which receive automatically clicked item, if applicable
-* Client side export feature in CSV, JSON, XML
+* Client side export in CSV, JSON, XML, XLSX
 * Possibility to hide/show columns
 * Client side localization of tables
 * Strategies to format dates, numbers and custom properties
-* Allows to define functions to fetch table related data (e.g. dictionaries to display filters views) and to cache this result automatically
+* Allows to define functions to fetch table related data (for example, dictionaries to display filters views) and to cache this result automatically
 * Themes
