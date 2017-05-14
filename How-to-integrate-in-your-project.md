@@ -19,31 +19,20 @@ it sends this information:
 {
   "page": [number],        // page number
   "size": [number],        // results per page
-  "sortBy": [Array],       // array describing sort criteria
+  "sortBy": [*sortBy*],    // description below
   "search": [string],      // text search
   "timestamp": [timestamp] // the timestamp of the first time the table was rendered
 }
 ```
+
+The `sortBy` parameter can be customized as desired, using the [`sortByFormatter` option](https://github.com/RobertoPrevato/KingTable/wiki/Options#sortbyformatter). By default, a human readable SQL-like string is sent from client to server (e.g. "name, birthdate desc"). 
 
 Example:
 ```javascript
 {
   "page": 1,
   "size": 30,
-  "sortBy": [  // name asc, color desc, red asc
-    [
-      "name",  // first property in sort criteria
-      1        // 1 for ascending, -1 for descending
-    ],
-    [
-      "color", // second property in sort criteria
-      -1       // 1 for ascending, -1 for descending
-    ],
-    [
-      "red",   // third property in sort criteria
-      1        // 1 for ascending, -1 for descending
-    ]
-  ],
+  "sortBy": "name asc, color desc, red asc",
   "search": null,
   "timestamp": "2017-04-29T19:08:36.800Z"
 }
