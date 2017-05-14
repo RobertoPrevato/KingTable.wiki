@@ -19,7 +19,7 @@ it sends this information:
 {
   "page": [number],        // page number
   "size": [number],        // results per page
-  "sortBy": [*sortBy*],    // description below
+  "sortBy": *sortBy*,    // description below
   "search": [string],      // text search
   "timestamp": [timestamp] // the timestamp of the first time the table was rendered
 }
