@@ -36,7 +36,7 @@ Cell width padding.
 * default: 0
 
 ### excelCellMinWidth
-Cell minimum width.
+Cell minimum width. Cells are sized automatically, depending on their content; this option allows to also define a minimum width for all cells.
 * type: number
 * default: 0
 
