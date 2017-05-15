@@ -23,7 +23,7 @@ Example:
 ```
 
 ## Options
-Additional options in XLSX plugin.
+Additional options in xlsx plugin.
 
 ### excelWorkbookName
 Workbook name for exported .xlsx.
@@ -41,7 +41,7 @@ Cell minimum width.
 * default: 0
 
 ### excelAllStrings
-Cell minimum width.
+Whether all values should be exported as strings; instead of converting JavaScript dates to Excel dates, and keeping Numbers as such.
 * type: boolean
 * default: false
 
