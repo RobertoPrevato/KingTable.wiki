@@ -1,6 +1,6 @@
 In order to use the KingTable library, there are three options:
 * download the distribution files, contained in `/dist/` folder
-* install using npm: npm install kingtable
+* install using npm: `npm install kingtable`
 * or, download the source code, and work with ES6 source code
 It is also necessary to download the Open Iconic fonts.
 
