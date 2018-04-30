@@ -39,7 +39,9 @@ When instantiating the KingTable; it is possible to define links to details view
   columns: {
     _id: {
       name: "Id",
-      template: "<a href='/some/url/{{_id}}'>Go to details</a>"
+      html: function (item) { 
+        return `<a href="/some/url/${item._id}">Go to details</a>`; 
+      }
     },
 ```
 
